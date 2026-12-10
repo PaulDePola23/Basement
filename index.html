@@ -585,10 +585,12 @@ function archiveHTML(){
   return SEC.filter(s=>list.some(f=>f.s===s[0])).map(([k,l,tg])=>`<div class="secb"><div class="sech"><h3>${esc(l)}</h3><span class="tag" style="letter-spacing:.3em">${esc(tg)}</span></div><div class="grid">${list.filter(f=>f.s===k).sort(by).map(card).join('')}</div></div>`).join('');
 }
 function viewList(){
-  const L=films.filter(f=>onList(f)&&(S.lsec==='all'||f.s===S.lsec)).sort((a,b)=>a.t.localeCompare(b.t));
+  const OL=films.filter(onList),has=new Set(OL.map(f=>f.s));
+  if(S.lsec!=='all'&&!has.has(S.lsec))S.lsec='all';
+  const L=OL.filter(f=>S.lsec==='all'||f.s===S.lsec).sort((a,b)=>a.t.localeCompare(b.t));
   return `<div class="wrap"><section class="band">
     <div class="head"><div><div class="tag">Still on the shelf</div><h2>My list</h2><p class="lede">Movies I want to watch. Add more from Discover or the shuffle.</p></div></div>
-    ${chipRow('lsecs',secItems,S.lsec,'k')}
+    ${chipRow('lsecs',secItems.filter(i=>i[0]==='all'||has.has(i[0])),S.lsec,'k')}
     <div class="grid" style="margin-top:22px">${L.map(card).join('')||'<p class="empty">Nothing here yet.</p>'}</div>
   </section></div>`;
 }
