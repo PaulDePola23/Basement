@@ -159,7 +159,7 @@ function viewStats(){
   const agree=id=>{const r=friends[id];const sh=R.filter(f=>r[f.t]>0);if(!sh.length)return null;return Math.round(sh.filter(f=>Math.abs(f.r-r[f.t])<=1).length/sh.length*100)};
   const mine=me&&friends[me]?friends[me]:null;
   let you='';
-  if(S.owner) you=`<p class="lede">Signed in as ${esc(myName||'Paul')}. This is your archive.</p>`;
+  if(S.owner) you=`<p class="lede">Signed in as Paul. This is your archive.</p>`;
   else if(me&&db) { const cnt=mine?Object.keys(mine).length:0; const ag=mine?agree(me):null;
     const sh=mine?R.filter(f=>mine[f.t]>0).map(f=>[f,Math.abs(f.r-mine[f.t])]).sort((a,b)=>b[1]-a[1]):[];
     you=`<p class="lede">Signed in as ${esc(myName||'you')}. Open any movie to rate it.${SB?' <button type="button" class="ghost" data-sbout style="padding:6px 12px;margin-left:8px">Not you?</button>':''}</p><div class="kpis"><div><strong>${cnt}</strong><span class="bill">You've rated</span></div><div><strong>${mine&&cnt?(Object.values(mine).reduce((a,b)=>a+b,0)/cnt).toFixed(1):'–'}</strong><span class="bill">Your average</span></div><div><strong>${ag==null?'–':ag+'%'}</strong><span class="bill">Agree with Paul</span></div></div>${sh.length&&sh[0][1]>=2?`<p class="lede">Biggest argument: <b>${esc(sh[0][0].t)}</b>. Paul gave it ${sh[0][0].r}, you gave it ${mine[sh[0][0].t]}.</p>`:''}`; }
@@ -618,7 +618,7 @@ function render(keepScroll){
   document.getElementById('root').innerHTML=`
   <nav class="nav" aria-label="Sections"><div class="wrap">
     <a class="logo word" href="#home">THE BASE<span>M</span>ENT</a>
-    <span class="who">${S.owner?'Signed in as '+esc(myName||'Paul'):me&&db?'Signed in as '+esc(myName||'a friend'):'Guest'}</span>
+    <span class="who">${S.owner?'Signed in as Paul':me&&db?'Signed in as '+esc(myName||'a friend'):'Guest'}</span>
     <div class="tabs">${TABS.map(([k,l])=>`<a href="#${k}" class="${S.tab===k?'on':''}"${S.tab===k?' aria-current="page"':''}>${l}${k==='archive'?'<b>'+c.seen+'</b>':k==='list'?'<b>'+c.list+'</b>':k==='discover'?'<b>'+c.nx+'</b>':k==='tv'?'<b>'+c.tv+'</b>':''}</a>`).join('')}</div>
   </div></nav>
   <main>${v}</main>
