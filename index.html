@@ -8,6 +8,13 @@
 <meta property="og:description" content="Horror movies, rated by Paul. Shuffle a pick from your streaming services.">
 <meta property="og:image" content="https://pauldepola23.github.io/Basement/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050605">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Basement">
 <meta name="claude:search" content="A personal horror movie website styled like a dark 2000s horror poster, black with green light and red accents. Tabs for a shuffle that picks a movie from your streaming services and mood, an archive of rated films, a watch list, and a discover section of horror movies by service. Also called a horror watchlist, movie rankings or horror movie picker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:wght@500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
@@ -282,6 +289,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .cdn{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}.cdn b{font:400 clamp(26px,5vw,40px)/1 'Special Elite','Courier New',monospace;color:#eceadf;min-width:1.6ch;text-align:right}.cdn span{font:500 10px/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7d7e74;margin-right:10px}
 .cdp{background:none;border:1px solid #6a3a10;color:#f3c99a;padding:10px 16px;font:400 18px 'Special Elite','Courier New',monospace;cursor:pointer}.cdp:hover{border-color:#f08a24}.cdl{font:500 11px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d8e83}
 .amb{position:fixed;right:14px;bottom:14px;z-index:30;background:rgba(4,5,4,.9);border:1px solid #23281f;color:#8d8e83;font:500 10.5px/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:7px 9px;cursor:pointer}.amb[aria-pressed="true"]{color:#a7c58a;border-color:#3b4a2f}
+@media (max-width:640px){.tabs a{padding:13px 8px 11px;font-size:11.5px;letter-spacing:.1em}.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+.amb{right:8px;bottom:8px;padding:6px 7px;font-size:9.5px;opacity:.85}
+.kpis strong{font-size:clamp(20px,6vw,30px);overflow-wrap:anywhere}}
 .meter{display:inline-flex;align-items:center;gap:3px;margin-top:2px}.meter i{width:9px;height:9px;border-radius:50%;background:#1d221a;border:1px solid #2c3326}.meter i.on{background:#8b1a1a;border-color:#c1121f}.meter em{font:500 10px/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8e83;font-style:normal;margin-left:6px}
 .tgs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tg{font:500 10px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a7c58a;border:1px solid #2b3a22;padding:4px 6px}
 .soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.sn{border:1px solid #1d211b;background:#080a07;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.sn b{font:500 11px/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}.sn span{font:400 17px/1.2 'Special Elite','Courier New',monospace;color:#eceadf}.sn em{font-style:normal;color:#8d8e83;font-size:13px}
@@ -367,6 +377,7 @@ footer .bill{max-width:720px;margin:0 auto 14px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .kpis>div{border:1px solid #1d211b;background:#070907;padding:16px}
 .kpis strong{display:block;font:500 30px/1.1 Oswald,sans-serif;color:#eceadf}
+@media (max-width:640px){.kpis strong{font-size:22px;overflow-wrap:anywhere}}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 34px}
 .bars{display:grid;gap:7px}
 .br{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
@@ -661,6 +672,7 @@ function render(keepScroll){
   ${S.editing!==null?formHTML():S.open!==null?infoHTML():''}`;
   const so=document.getElementById('sort'); if(so) so.value=S.sort;
   if(!keepScroll) window.scrollTo(0,0);
+  {const ta=document.querySelector('.tabs a.on');if(ta)ta.parentNode.scrollLeft=Math.max(0,ta.offsetLeft-ta.parentNode.offsetLeft-60)}
   bind();
 }
 function toggleChips(id,attr,val,multi){document.querySelectorAll('#'+id+' .chip').forEach(x=>{const on=multi?val.includes(x.dataset[attr]):x.dataset[attr]===val;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
