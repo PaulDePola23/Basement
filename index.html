@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Basement</title>
+<meta property="og:title" content="The Basement">
+<meta property="og:description" content="Horror movies, rated by Paul. Shuffle a pick from your streaming services.">
+<meta property="og:image" content="https://pauldepola23.github.io/Calc/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A personal horror movie website styled like a dark 2000s horror poster, black with green light and red accents. Tabs for a shuffle that picks a movie from your streaming services and mood, an archive of rated films, a watch list, and a discover section of horror movies by service. Also called a horror watchlist, movie rankings or horror movie picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:wght@500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE grim, quiet, poster-like. IDEA a 2000s horror one-sheet turned into a fan site: black, one pool of green light, tiny spaced taglines.
+   PICTURE the home banner with its light shaft and doorway; every movie is a tape card lit from above. COLOUR black, sick green, bone text, blood red.
+   TYPE Special Elite titles, Cormorant caps taglines, Oswald condensed labels, Verdana body. LAYOUT sticky tab bar, one view per tab, card grids. */
+:root{color-scheme:dark;--bg:#040504;--panel:#090b08;--line:#1d211b;--ink:#d9d8cc;--dim:#8a8b80;--green:#8fd14f;--red:#c1121f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Verdana,Geneva,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.tag{font:600 12px/1.9 'Cormorant Garamond',Georgia,serif;letter-spacing:.42em;text-transform:uppercase;color:#bfc0b3}
+.bill{font:400 11px/1.5 Oswald,'Arial Narrow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77796f}
+.word{font-family:'Special Elite','Courier New',monospace;letter-spacing:.12em;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.4 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.4 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.45;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="bdefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="bgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.18"/></filter>
+<filter id="brough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+<filter id="bblur"><feGaussianBlur stdDeviation="2.5"/></filter>
+<radialGradient id="bvig" cx="50%" cy="50%" r="72%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+</defs></svg>
+<div id="root"><p style="padding:40px;color:#888">Loading the basement…</p></div>
+<script>window.__STATIC="https://claude.ai/artifact/RuDxLwpFk5MN1kBsq9AHw7"</script>
+<script type="application/json" id="data">{"films": [{"t": "Halloween", "y": 1978, "d": "John Carpenter", "s": "slasher", "r": 5, "b": "Fifteen years after killing his sister, Michael Myers escapes and comes back to Haddonfield on Halloween night.", "w": ["Shudder", "AMC+"]}, {"t": "The Texas Chain Saw Massacre", "y": 1974, "d": "Tobe Hooper", "s": "slasher", "r": 5, "b": "Five friends on a Texas road trip run into Leatherface and his family.", "w": ["Netflix", "Prime Video", "Peacock", "Shudder", "AMC+", "Criterion Channel", "Tubi", "Pluto TV", "Plex"]}, {"t": "Friday the 13th", "y": 1980, "d": "Sean S. Cunningham", "s": "slasher", "r": 5, "b": "Counselors reopening Camp Crystal Lake are picked off one by one.", "w": ["Peacock", "Netflix", "Paramount+", "Kanopy"]}, {"t": "A Nightmare on Elm Street", "y": 1984, "d": "Wes Craven", "s": "slasher", "r": 5, "b": "Freddy Krueger kills teenagers in their dreams.", "w": []}, {"t": "Child's Play", "y": 1988, "d": "Tom Holland", "s": "slasher", "r": 5, "b": "A dying serial killer puts his soul into a doll, and the doll ends up with a six-year-old.", "w": ["MGM+", "The Roku Channel", "Tubi", "Kanopy", "Hoopla"]}, {"t": "Scream", "y": 1996, "d": "Wes Craven", "s": "slasher", "r": 5, "b": "A masked killer who knows the rules of horror movies goes after Sidney Prescott and her friends.", "w": ["Hulu", "Paramount+", "Kanopy", "Hoopla"]}, {"t": "Terrifier", "y": 2016, "d": "Damien Leone", "s": "slasher", "r": 5, "n": "Awesome.", "b": "Art the Clown stalks two women and a building's night staff on Halloween night.", "w": ["Prime Video", "Peacock", "Tubi", "Pluto TV", "Plex", "Hoopla"]}, {"t": "The Ring", "y": 2002, "d": "Gore Verbinski", "s": "supernatural", "r": 5, "b": "A reporter watches a videotape that kills its viewers seven days later.", "w": ["Paramount+"]}, {"t": "Insidious", "y": 2010, "d": "James Wan", "s": "supernatural", "r": 5, "b": "A boy falls into an unexplained coma, and something follows him back from the other side.", "w": ["HBO Max"]}, {"t": "Sinister", "y": 2012, "d": "Scott Derrickson", "s": "supernatural", "r": 5, "b": "A true-crime writer finds a box of home movies showing murders in the house he just moved into.", "w": ["Hulu", "Prime Video", "MovieSphere+", "Kanopy"]}, {"t": "Hereditary", "y": 2018, "d": "Ari Aster", "s": "supernatural", "r": 5, "b": "After their grandmother dies, a family starts to come apart.", "w": ["Hulu"]}, {"t": "It", "y": 2017, "d": "Andy Muschietti", "s": "supernatural", "r": 3, "b": "A group of kids in Derry go up against Pennywise.", "w": ["HBO Max", "Starz"], "e": 1021}, {"t": "Longlegs", "y": 2024, "d": "Osgood Perkins", "s": "supernatural", "r": 3, "b": "An FBI agent works an old string of murder-suicides tied to a coded killer.", "w": ["Hulu", "Kanopy"], "e": 984}, {"t": "Smile", "y": 2022, "d": "Parker Finn", "s": "supernatural", "r": 1, "b": "A therapist starts seeing smiling figures after a patient dies in front of her.", "w": ["Netflix", "Paramount+"]}, {"t": "Obsession", "y": 2026, "d": "Curry Barker", "s": "supernatural", "r": 5, "n": "Incredible.", "b": "A guy wishes his crush would love him more than anyone, and the wish works.", "w": ["Peacock", "Netflix"]}, {"t": "The Blair Witch Project", "y": 1999, "d": "Daniel Myrick and Eduardo Sánchez", "s": "footage", "r": 5, "b": "Three student filmmakers go into the Maryland woods to make a documentary and don't come out.", "w": ["HBO Max"]}, {"t": "Paranormal Activity", "y": 2007, "d": "Oren Peli", "s": "footage", "r": 5, "b": "A couple sets up a camera to film whatever is in their house at night.", "w": ["Paramount+", "Kanopy"]}, {"t": "Alien", "y": 1979, "d": "Ridley Scott", "s": "scifi", "r": 5, "b": "The crew of a cargo ship picks up something on a distant moon.", "w": ["Hulu", "Peacock", "Netflix"]}, {"t": "The Thing", "y": 1982, "d": "John Carpenter", "s": "scifi", "r": 5, "b": "A shape-shifting organism gets loose in an Antarctic research station.", "w": ["MGM+", "Tubi"]}, {"t": "The Silence of the Lambs", "y": 1991, "d": "Jonathan Demme", "s": "thriller", "r": 5, "b": "An FBI trainee interviews Hannibal Lecter to catch another killer.", "w": ["MGM+", "Kanopy", "Hoopla"], "e": 1224}, {"t": "Hostel", "y": 2005, "d": "Eli Roth", "s": "thriller", "r": 5, "b": "Backpackers are steered to a hostel in Slovakia that sells its guests.", "w": null, "e": 1256}, {"t": "Psycho", "y": 1960, "d": "Alfred Hitchcock", "s": "thriller", "r": 4, "b": "A woman on the run checks into the Bates Motel.", "w": ["Netflix"]}, {"t": "Don't Breathe", "y": 2016, "d": "Fede Álvarez", "s": "thriller", "r": 3, "b": "Three burglars break into the house of a blind veteran.", "w": ["Hulu"], "e": 984}, {"t": "Get Out", "y": 2017, "d": "Jordan Peele", "s": "thriller", "r": 3, "b": "A man meets his girlfriend's parents for a weekend at their house.", "w": ["HBO Max"], "e": 985}, {"t": "Weapons", "y": 2025, "d": "Zach Cregger", "s": "thriller", "r": 3, "b": "All but one kid in a third-grade class vanish at the same time one night.", "w": ["HBO Max"], "e": 1016}, {"t": "Saw", "y": 2004, "d": "James Wan", "s": "saw", "r": 5, "n": "Love every Saw movie except Spiral.", "b": "Two men wake up chained in a filthy bathroom with a body between them.", "w": ["MovieSphere+"]}, {"t": "Saw II", "y": 2005, "d": "Darren Lynn Bousman", "s": "saw", "r": 5, "b": "Eight people are locked in a house filling with nerve gas while a detective deals with Jigsaw.", "w": ["MovieSphere+"]}, {"t": "Saw III", "y": 2006, "d": "Darren Lynn Bousman", "s": "saw", "r": 5, "b": "A dying Jigsaw has a doctor kept captive to keep him alive through one more game.", "w": ["MovieSphere+"]}, {"t": "Saw IV", "y": 2007, "d": "Darren Lynn Bousman", "s": "saw", "r": 5, "b": "After Jigsaw's death, a SWAT commander is put through a series of tests.", "w": ["MovieSphere+"]}, {"t": "Saw V", "y": 2008, "d": "David Hackl", "s": "saw", "r": 5, "b": "Five strangers go through linked traps while an agent closes in on Jigsaw's successor.", "w": null}, {"t": "Saw VI", "y": 2009, "d": "Kevin Greutert", "s": "saw", "r": 5, "b": "An insurance executive who denied claims is put through Jigsaw's tests.", "w": ["MovieSphere+"]}, {"t": "Saw 3D", "y": 2010, "d": "Kevin Greutert", "s": "saw", "r": 5, "b": "A self-help author who lied about surviving Jigsaw gets a real test.", "w": null}, {"t": "Jigsaw", "y": 2017, "d": "Michael and Peter Spierig", "s": "saw", "r": 5, "b": "Bodies turn up a decade after Jigsaw's death, all pointing back to him.", "w": ["MovieSphere+"], "e": 1236}, {"t": "Spiral", "y": 2021, "d": "Darren Lynn Bousman", "s": "saw", "r": 2, "n": "The one Saw movie I don't like.", "b": "A detective hunts a copycat killer going after cops.", "w": ["Hulu"]}, {"t": "Saw X", "y": 2023, "d": "Kevin Greutert", "s": "saw", "r": 5, "b": "John Kramer goes after the people behind a fake cancer treatment in Mexico.", "w": ["MovieSphere+", "Tubi"]}, {"t": "Jaws", "y": 1975, "d": "Steven Spielberg", "s": "creature", "r": 5, "b": "A great white starts killing swimmers off a beach town in summer.", "w": ["Netflix"]}, {"t": "28 Days Later", "y": 2002, "d": "Danny Boyle", "s": "creature", "r": 5, "b": "A man wakes from a coma in an empty London after a rage virus spreads.", "w": ["Netflix"]}, {"t": "Dawn of the Dead", "y": 2004, "d": "Zack Snyder", "s": "creature", "r": 5, "b": "Survivors of a zombie outbreak hole up in a shopping mall.", "w": ["Starz"]}, {"t": "Train to Busan", "y": 2016, "d": "Yeon Sang-ho", "s": "creature", "r": 3, "b": "A zombie outbreak breaks out on a train from Seoul to Busan.", "w": ["Peacock", "Hoopla"]}, {"t": "The Descent", "y": 2005, "d": "Neil Marshall", "s": "creature", "r": 4, "n": "Very crazy, but good.", "b": "A caving trip goes wrong when the group finds out they're not alone underground.", "w": ["Lionsgate+"], "e": 1136}, {"t": "The Descent Part 2", "y": 2009, "d": "Jon Harris", "s": "creature", "r": 4, "n": "Very crazy, but good.", "b": "The survivor of the first trip is taken back down into the caves.", "w": ["MovieSphere+", "The Roku Channel", "Tubi", "Plex", "Kanopy", "Hoopla"]}, {"t": "Unnatural", "y": 2015, "d": "Hank Braxtan", "s": "creature", "r": 3, "n": "Mid.", "b": "A genetically modified polar bear goes after people at a lodge in Alaska.", "w": ["Prime Video", "The Roku Channel", "Tubi", "Plex", "Hoopla"], "e": 985}, {"t": "X", "y": 2022, "d": "Ti West", "s": "slasher", "r": 0, "w": ["Tubi"], "x": 1, "b": "A crew shooting an adult film in 1979 rents a farmhouse from an old couple."}, {"t": "The Exorcist", "y": 1973, "d": "William Friedkin", "s": "supernatural", "r": 0, "w": [], "x": 1, "b": "A mother turns to two priests when her 12-year-old daughter changes."}, {"t": "The Conjuring", "y": 2013, "d": "James Wan", "s": "supernatural", "r": 0, "w": ["HBO Max"], "x": 1, "b": "Ed and Lorraine Warren help a family in a Rhode Island farmhouse in 1971."}, {"t": "Talk to Me", "y": 2023, "d": "Danny and Michael Philippou", "s": "supernatural", "r": 0, "w": null, "x": 1, "b": "Teenagers get a thrill from letting spirits possess them through an embalmed hand."}, {"t": "[REC]", "y": 2007, "d": "Jaume Balagueró and Paco Plaza", "s": "footage", "r": 0, "w": ["Tubi"], "x": 1, "b": "A TV reporter and her cameraman get sealed inside a Barcelona apartment building."}, {"t": "Cloverfield", "y": 2008, "d": "Matt Reeves", "s": "footage", "r": 0, "w": null, "x": 1, "b": "A going-away party in Manhattan is cut short by something attacking the city, filmed on a handheld camera."}, {"t": "Grave Encounters", "y": 2011, "d": "The Vicious Brothers", "s": "footage", "r": 0, "w": ["Shudder", "AMC+", "Pluto TV", "Tubi", "Plex", "Kanopy", "Hoopla"], "x": 1, "b": "A ghost-hunting TV crew locks itself in an abandoned psychiatric hospital for the night."}, {"t": "V/H/S", "y": 2012, "d": "Various", "s": "footage", "r": 0, "w": null, "x": 1, "b": "Burglars searching a house find a stack of tapes, each one a different short horror story."}, {"t": "Event Horizon", "y": 1997, "d": "Paul W. S. Anderson", "s": "scifi", "r": 0, "w": null, "x": 1, "b": "A rescue crew boards a ship that vanished seven years earlier and has come back."}, {"t": "A Quiet Place", "y": 2018, "d": "John Krasinski", "s": "scifi", "r": 0, "w": ["Paramount+", "MGM+"], "x": 1, "b": "A family lives in silence because the creatures outside hunt by sound."}, {"t": "Nope", "y": 2022, "d": "Jordan Peele", "s": "scifi", "r": 0, "w": ["Netflix"], "x": 1, "b": "A brother and sister on a California horse ranch see something in the clouds."}, {"t": "Se7en", "y": 1995, "d": "David Fincher", "s": "thriller", "r": 0, "w": ["Paramount+"], "x": 1, "b": "Two detectives hunt a killer who bases his murders on the seven deadly sins."}, {"t": "The Strangers", "y": 2008, "d": "Bryan Bertino", "s": "thriller", "r": 0, "w": ["Netflix"], "x": 1, "b": "A couple at a remote vacation home are terrorized by three masked strangers."}, {"t": "Barbarian", "y": 2022, "d": "Zach Cregger", "s": "thriller", "r": 0, "w": null, "x": 1, "b": "A woman's rental house is double-booked, and the basement goes deeper than it should."}, {"t": "Crawl", "y": 2019, "d": "Alexandre Aja", "s": "creature", "r": 0, "w": ["Netflix", "Paramount+", "Kanopy"], "x": 1, "b": "A woman and her father are trapped in a flooding house with alligators during a hurricane."}, {"t": "Terrifier 3", "y": 2024, "d": "Damien Leone", "s": "slasher", "r": 5, "b": "Art the Clown comes back for Christmas.", "w": ["Tubi"]}, {"t": "Silent Hill", "y": 2006, "d": "Christophe Gans", "s": "supernatural", "r": 5, "b": "A mother looks for her missing daughter in a fog-covered ghost town.", "w": ["Tubi"], "e": 1256}, {"t": "I Know What You Did Last Summer", "y": 1997, "d": "Jim Gillespie", "s": "slasher", "r": 5, "b": "Four friends who covered up a hit-and-run are stalked a year later.", "w": ["Tubi"]}, {"t": "Final Destination", "y": 2000, "d": "James Wong", "s": "supernatural", "r": 5, "b": "A teen's vision gets his friends off a plane before it explodes, and then death comes for the survivors one by one.", "w": ["Tubi"]}, {"t": "The Babadook", "y": 2014, "d": "Jennifer Kent", "s": "supernatural", "r": 5, "b": "A widowed mother and her son are haunted by a figure from a children's book.", "w": ["Tubi"], "e": 1256}, {"t": "Candyman", "y": 1992, "d": "Bernard Rose", "s": "supernatural", "r": 5, "b": "A grad student researching a Chicago urban legend calls up the killer it's about.", "w": ["Tubi"]}, {"t": "Misery", "y": 1990, "d": "Rob Reiner", "s": "thriller", "r": 5, "b": "An injured novelist is held captive by his biggest fan.", "w": ["HBO Max", "Tubi"]}, {"t": "The Grudge", "y": 2004, "d": "Takashi Shimizu", "s": "supernatural", "r": 5, "b": "A curse in a Tokyo house kills anyone who goes inside.", "w": ["Hulu"]}, {"t": "Poltergeist", "y": 1982, "d": "Tobe Hooper", "s": "supernatural", "r": 5, "b": "Spirits in a suburban house take the family's youngest daughter.", "w": ["Hulu"], "e": 1224}, {"t": "Green Room", "y": 2015, "d": "Jeremy Saulnier", "s": "thriller", "r": 4, "b": "A punk band sees a murder at a neo-Nazi bar and gets locked in the green room.", "w": ["Tubi"], "e": 1099}, {"t": "The Human Centipede", "y": 2009, "d": "Tom Six", "s": "thriller", "r": 4, "b": "A surgeon kidnaps three people for a surgical experiment.", "w": ["Tubi"]}, {"t": "The Fly", "y": 1986, "d": "David Cronenberg", "s": "scifi", "r": 4, "b": "A scientist's teleporter merges him with a housefly.", "w": ["Hulu"], "e": 1084}, {"t": "Evil Dead", "y": 2013, "d": "Fede Álvarez", "s": "supernatural", "r": 3, "b": "Friends at a remote cabin read from the wrong book.", "w": ["Tubi"]}, {"t": "The Exorcism of Emily Rose", "y": 2005, "d": "Scott Derrickson", "s": "supernatural", "r": 3, "b": "A priest goes on trial after a young woman dies during an exorcism.", "w": ["Tubi"], "e": 1031}, {"t": "Late Night with the Devil", "y": 2023, "d": "Cameron and Colin Cairnes", "s": "footage", "r": 3, "b": "A 1977 talk show's Halloween episode with a possessed girl goes wrong on live TV.", "w": ["Shudder", "Tubi"]}, {"t": "Signs", "y": 2002, "d": "M. Night Shyamalan", "s": "scifi", "r": 3, "b": "Crop circles show up on a farm ahead of an alien arrival.", "w": ["Hulu"]}, {"t": "Jennifer's Body", "y": 2009, "d": "Karyn Kusama", "s": "supernatural", "r": 3, "b": "A possessed high school cheerleader starts killing boys.", "w": ["Hulu"], "e": 1046}, {"t": "Prey", "y": 2022, "d": "Dan Trachtenberg", "s": "scifi", "r": 3, "b": "A young Comanche woman in 1719 hunts a Predator.", "w": ["Hulu"]}, {"t": "Immaculate", "y": 2024, "d": "Michael Mohan", "s": "supernatural", "r": 3, "b": "A nun at an Italian convent finds out she's pregnant.", "w": ["Hulu"]}, {"t": "Nosferatu", "y": 2024, "d": "Robert Eggers", "s": "supernatural", "r": 3, "b": "A young wife is haunted by a vampire fixated on her.", "w": ["Hulu"]}, {"t": "In a Violent Nature", "y": 2024, "d": "Chris Nash", "s": "slasher", "r": 2, "b": "A slasher told from the killer's side as he hunts campers.", "w": ["Hulu"], "e": 869}, {"t": "Presence", "y": 2025, "d": "Steven Soderbergh", "s": "supernatural", "r": 2, "b": "A ghost watches a family move into its house.", "w": ["Hulu"]}, {"t": "Skinamarink", "y": 2022, "d": "Kyle Edward Ball", "s": "supernatural", "r": 0, "w": ["Tubi"], "x": 1, "b": "Two kids wake up to find their father gone and the doors and windows of their house missing."}, {"t": "The Exorcist III", "y": 1990, "d": "William Peter Blatty", "s": "supernatural", "r": 0, "w": ["Tubi"], "x": 1, "b": "A detective looks into murders that match the methods of a dead serial killer."}, {"t": "The Possession", "y": 2012, "d": "Ole Bornedal", "s": "supernatural", "r": 0, "w": ["Tubi"], "x": 1, "b": "A girl gets fixated on an old wooden box bought at a yard sale."}, {"t": "Heretic", "y": 2024, "d": "Scott Beck and Bryan Woods", "s": "thriller", "r": 0, "w": ["Tubi"], "x": 1, "b": "Two young missionaries knock on the wrong door."}, {"t": "Pearl", "y": 2022, "d": "Ti West", "s": "slasher", "r": 0, "w": ["Tubi"], "x": 1, "b": "The backstory of the old woman from X, on a Texas farm in 1918."}, {"t": "MaXXXine", "y": 2024, "d": "Ti West", "s": "slasher", "r": 0, "w": ["Tubi"], "x": 1, "b": "Maxine tries to break into Hollywood in 1985 while a killer stalks the city."}, {"t": "Split", "y": 2016, "d": "M. Night Shyamalan", "s": "thriller", "r": 0, "w": ["Tubi"], "x": 1, "b": "A man with many personalities kidnaps three teenage girls."}, {"t": "An American Werewolf in London", "y": 1981, "d": "John Landis", "s": "creature", "r": 0, "w": ["Tubi"], "x": 1, "b": "An American backpacker is bitten by something on the English moors."}, {"t": "The Skeleton Key", "y": 2005, "d": "Iain Softley", "s": "supernatural", "r": 0, "w": ["Tubi"], "x": 1, "b": "A hospice nurse in Louisiana finds a locked room in the attic."}, {"t": "The Craft", "y": 1996, "d": "Andrew Fleming", "s": "supernatural", "r": 0, "w": ["Tubi"], "x": 1, "b": "A new girl at a Catholic school falls in with three outcasts who practice witchcraft."}, {"t": "The Sixth Sense", "y": 1999, "d": "M. Night Shyamalan", "s": "supernatural", "r": 0, "w": ["Hulu"], "x": 1, "b": "A child psychologist treats a boy who says he sees dead people."}, {"t": "Ready or Not", "y": 2019, "d": "Matt Bettinelli-Olpin and Tyler Gillett", "s": "thriller", "r": 0, "w": ["Hulu"], "x": 1, "b": "A bride has to survive her new in-laws' wedding-night game of hide-and-seek."}, {"t": "The Ugly Stepsister", "y": 2025, "d": "Emilie Blichfeldt", "s": "thriller", "r": 0, "w": ["Shudder", "Hulu"], "x": 1, "b": "Cinderella's stepsister goes to brutal lengths to win the prince."}, {"t": "Send Help", "y": 2026, "d": "Sam Raimi", "s": "thriller", "r": 0, "w": ["Hulu"], "x": 1, "b": "A woman and her boss end up stranded on an island after a plane crash."}, {"t": "Hokum", "y": 2026, "d": "Damian McCarthy", "s": "supernatural", "r": 0, "w": ["Hulu"], "x": 1, "b": "A horror novelist at a remote Irish inn runs into the local legend of a witch."}, {"t": "Ready or Not 2: Here I Come", "y": 2026, "d": "Matt Bettinelli-Olpin and Tyler Gillett", "s": "thriller", "r": 0, "w": ["Hulu"], "x": 1, "b": "Grace survives one game only to be pulled into another, this time with her sister."}, {"t": "Smile 2", "y": 2024, "d": "Parker Finn", "s": "supernatural", "r": 0, "x": 1, "b": "A pop star starts seeing the smile curse days before her world tour.", "w": ["Netflix", "Paramount+"]}, {"t": "28 Years Later: The Bone Temple", "y": 2026, "d": "Nia DaCosta", "s": "creature", "r": 0, "x": 1, "b": "The rage-virus story keeps going in the north of England.", "w": ["Netflix"]}, {"t": "1922", "y": 2017, "d": "Zak Hilditch", "s": "thriller", "r": 4, "b": "A Nebraska farmer kills his wife over a plot of land, and guilt and rats close in.", "w": ["Netflix"], "e": 1104}, {"t": "The Black Phone", "y": 2022, "d": "Scott Derrickson", "s": "supernatural", "r": 0, "x": 1, "b": "A kidnapped boy gets calls from the killer's earlier victims on a dead phone.", "w": ["Netflix"]}, {"t": "The Mist", "y": 2007, "d": "Frank Darabont", "s": "creature", "r": 0, "b": "A town is trapped in a grocery store while something hunts in the fog outside.", "w": ["Prime Video"], "x": 1}, {"t": "Carrie", "y": 1976, "d": "Brian De Palma", "s": "supernatural", "r": 0, "x": 1, "b": "A bullied teenager with telekinesis goes to the prom.", "w": ["Prime Video"]}, {"t": "Oculus", "y": 2013, "d": "Mike Flanagan", "s": "supernatural", "r": 0, "x": 1, "b": "A sister and brother try to prove an old mirror killed their parents.", "w": ["Prime Video"]}, {"t": "The Hills Have Eyes", "y": 2006, "d": "Alexandre Aja", "s": "slasher", "r": 0, "b": "A family stranded in the desert is hunted by the people who live in the hills.", "w": ["Prime Video"], "x": 1}, {"t": "A Quiet Place: Day One", "y": 2024, "d": "Michael Sarnoski", "s": "scifi", "r": 0, "x": 1, "b": "The first day of the alien attack, in New York City.", "w": ["Paramount+"]}, {"t": "Doctor Sleep", "y": 2019, "d": "Mike Flanagan", "s": "supernatural", "r": 0, "x": 1, "b": "A grown-up Danny Torrance protects a girl with the shining from a cult that feeds on it.", "w": ["Paramount+"]}, {"t": "Pet Sematary", "y": 1989, "d": "Mary Lambert", "s": "supernatural", "r": 0, "x": 1, "b": "A burial ground in Maine brings the dead back, but not right.", "w": ["Paramount+"]}, {"t": "It Follows", "y": 2014, "d": "David Robert Mitchell", "s": "supernatural", "r": 0, "x": 1, "b": "After one night, a teenager is followed by something that only walks toward her.", "w": ["Paramount+"]}, {"t": "Drag Me to Hell", "y": 2009, "d": "Sam Raimi", "s": "supernatural", "r": 0, "x": 1, "b": "A loan officer is cursed after turning down an old woman's extension.", "w": ["Paramount+"]}, {"t": "Hush", "y": 2016, "d": "Mike Flanagan", "s": "thriller", "r": 0, "x": 1, "b": "A deaf writer living alone in the woods is targeted by a masked killer.", "w": ["Netflix", "Peacock"]}, {"t": "Sick", "y": 2022, "d": "John Hyams", "s": "slasher", "r": 0, "x": 1, "b": "Two friends quarantining at a lake house in 2020 get an unwanted visitor.", "w": ["Peacock"]}, {"t": "The Purge", "y": 2013, "d": "James DeMonaco", "s": "thriller", "r": 0, "x": 1, "b": "One night a year all crime is legal, and a family's lockdown fails.", "w": ["Peacock"]}, {"t": "They/Them", "y": 2022, "d": "John Logan", "s": "slasher", "r": 0, "x": 1, "b": "A killer stalks a gay conversion camp.", "w": ["Peacock"]}, {"t": "Black Christmas", "y": 1974, "d": "Bob Clark", "s": "slasher", "r": 4, "b": "A sorority house gets threatening calls over Christmas break.", "w": ["Peacock"]}, {"t": "Prom Night", "y": 1980, "d": "Paul Lynch", "s": "slasher", "r": 0, "x": 1, "b": "A masked killer goes after teens tied to a child's death years earlier.", "w": ["Peacock"]}, {"t": "Wolf Man", "y": 2025, "d": "Leigh Whannell", "s": "creature", "r": 0, "x": 1, "b": "A father bitten by something in the Oregon woods starts to change.", "w": ["Peacock"]}, {"t": "Sinners", "y": 2025, "d": "Ryan Coogler", "s": "supernatural", "r": 0, "x": 1, "b": "Twin brothers open a juke joint in 1932 Mississippi, and vampires show up.", "w": ["HBO Max"]}, {"t": "Companion", "y": 2025, "d": "Drew Hancock", "s": "thriller", "r": 0, "x": 1, "b": "A weekend at a lake house with friends turns violent.", "w": ["HBO Max"]}, {"t": "Kwaidan", "y": 1964, "d": "Masaki Kobayashi", "s": "supernatural", "r": 0, "x": 1, "b": "Four Japanese ghost stories.", "w": ["HBO Max"]}, {"t": "I Saw the TV Glow", "y": 2024, "d": "Jane Schoenbrun", "s": "supernatural", "r": 0, "x": 1, "b": "Two teenagers get lost in a late-night TV show that might be real.", "w": ["HBO Max"]}, {"t": "The Witch", "y": 2015, "d": "Robert Eggers", "s": "supernatural", "r": 0, "x": 1, "b": "A Puritan family is cast out to the edge of a forest in 1630s New England.", "w": ["HBO Max"]}, {"t": "The Substance", "y": 2024, "d": "Coralie Fargeat", "s": "scifi", "r": 0, "x": 1, "b": "A fading star takes a drug that creates a younger version of herself.", "w": ["HBO Max"]}, {"t": "Host", "y": 2020, "d": "Rob Savage", "s": "footage", "r": 0, "x": 1, "b": "Friends hold a séance over a video call during lockdown.", "w": ["Shudder"]}, {"t": "One Cut of the Dead", "y": 2017, "d": "Shinichiro Ueda", "s": "creature", "r": 0, "x": 1, "b": "A low-budget zombie movie shoot goes wrong.", "w": ["Shudder"]}, {"t": "Tigers Are Not Afraid", "y": 2017, "d": "Issa López", "s": "supernatural", "r": 0, "x": 1, "b": "Kids orphaned by cartel violence in Mexico are followed by ghosts.", "w": ["Shudder"]}, {"t": "The Mortuary Collection", "y": 2019, "d": "Ryan Spindell", "s": "supernatural", "r": 0, "x": 1, "b": "An undertaker tells a young woman stories about the town's dead.", "w": ["Shudder"]}, {"t": "When Evil Lurks", "y": 2023, "d": "Demián Rugna", "s": "supernatural", "r": 0, "x": 1, "b": "Two brothers in rural Argentina find a man rotting from a possession.", "w": ["Shudder"]}, {"t": "Oddity", "y": 2024, "d": "Damian McCarthy", "s": "supernatural", "r": 0, "x": 1, "b": "A blind medium looks into her twin sister's murder with help from a wooden mannequin.", "w": ["Shudder"]}, {"t": "Deadstream", "y": 2022, "d": "Joseph and Vanessa Winter", "s": "footage", "r": 0, "x": 1, "b": "A disgraced YouTuber livestreams a night in a haunted house.", "w": ["Shudder"]}, {"t": "Revenge", "y": 2017, "d": "Coralie Fargeat", "s": "thriller", "r": 0, "x": 1, "b": "A woman left for dead in the desert hunts the men who did it.", "w": ["Shudder"]}, {"t": "Bone Tomahawk", "y": 2015, "d": "S. Craig Zahler", "s": "thriller", "r": 0, "x": 1, "b": "A sheriff leads a rescue party after cave-dwelling cannibals take townspeople.", "w": ["Tubi"]}, {"t": "31", "y": 2016, "d": "Rob Zombie", "s": "slasher", "r": 0, "x": 1, "b": "Carnival workers are kidnapped and forced into a game against killer clowns.", "w": ["Tubi"]}, {"t": "Let the Right One In", "y": 2008, "d": "Tomas Alfredson", "s": "supernatural", "r": 0, "x": 1, "b": "A bullied boy in Sweden befriends the girl next door, who's a vampire.", "w": ["Tubi"]}, {"t": "Fright Night", "y": 2011, "d": "Craig Gillespie", "s": "supernatural", "r": 0, "x": 1, "b": "A teenager figures out his new neighbor is a vampire.", "w": ["Tubi"]}, {"t": "Gretel and Hansel", "y": 2020, "d": "Osgood Perkins", "s": "supernatural", "r": 0, "x": 1, "b": "Two siblings looking for food find a house in the woods.", "w": ["Tubi"]}, {"t": "From Dusk Till Dawn", "y": 1996, "d": "Robert Rodriguez", "s": "creature", "r": 0, "x": 1, "b": "Two criminal brothers hole up at a Mexican bar full of vampires.", "w": ["Tubi"]}, {"t": "Deliver Us from Evil", "y": 2014, "d": "Scott Derrickson", "s": "supernatural", "r": 0, "x": 1, "b": "A New York cop teams up with a priest on cases that look like possession.", "w": ["Tubi"]}, {"t": "Keeper", "y": 2025, "d": "Osgood Perkins", "s": "supernatural", "r": 0, "x": 1, "b": "A couple's anniversary weekend at a cabin goes wrong.", "w": ["Hulu"]}, {"t": "Return to Silent Hill", "y": 2026, "d": "Christophe Gans", "s": "supernatural", "r": 0, "x": 1, "b": "A man goes back to Silent Hill looking for the woman he lost.", "w": ["Hulu"]}, {"t": "Halloween II", "y": 1981, "d": "Rick Rosenthal", "s": "slasher", "r": 0, "x": 1, "b": "Picks up the same night, with Michael following Laurie to the hospital.", "w": null}, {"t": "Halloween III: Season of the Witch", "y": 1982, "d": "Tommy Lee Wallace", "s": "supernatural", "r": 0, "x": 1, "b": "No Michael Myers: a mask company has plans for Halloween night.", "w": []}, {"t": "Halloween 4: The Return of Michael Myers", "y": 1988, "d": "Dwight H. Little", "s": "slasher", "r": 0, "x": 1, "b": "Ten years later, Michael escapes and goes after Laurie's young daughter.", "w": null}, {"t": "Halloween 5: The Revenge of Michael Myers", "y": 1989, "d": "Dominique Othenin-Girard", "s": "slasher", "r": 0, "x": 1, "b": "Michael comes back for his niece a year later.", "w": null}, {"t": "Halloween: The Curse of Michael Myers", "y": 1995, "d": "Joe Chappelle", "s": "slasher", "r": 0, "x": 1, "b": "A cult behind Michael's killings comes to light.", "w": ["Hulu"]}, {"t": "Halloween H20: 20 Years Later", "y": 1998, "d": "Steve Miner", "s": "slasher", "r": 0, "x": 1, "b": "Laurie, now a headmistress under a new name, faces Michael again.", "w": ["Hulu"]}, {"t": "Halloween: Resurrection", "y": 2002, "d": "Rick Rosenthal", "s": "slasher", "r": 0, "x": 1, "b": "A reality web show films a night in the Myers house.", "w": null}, {"t": "Halloween (2007)", "y": 2007, "d": "Rob Zombie", "s": "slasher", "r": 0, "x": 1, "b": "Rob Zombie's remake, starting with Michael's childhood.", "w": null}, {"t": "Halloween II (2009)", "y": 2009, "d": "Rob Zombie", "s": "slasher", "r": 0, "x": 1, "b": "Rob Zombie's sequel to his remake.", "w": null}, {"t": "Halloween (2018)", "y": 2018, "d": "David Gordon Green", "s": "slasher", "r": 0, "b": "Forty years after the first film, Laurie has been preparing for Michael's return.", "w": null, "x": 1}, {"t": "Halloween Kills", "y": 2021, "d": "David Gordon Green", "s": "slasher", "r": 0, "x": 1, "b": "Haddonfield's townspeople form a mob to hunt Michael the same night.", "w": null}, {"t": "Halloween Ends", "y": 2022, "d": "David Gordon Green", "s": "slasher", "r": 0, "x": 1, "b": "Four years later, Laurie and Michael's story comes to an end.", "w": null}, {"t": "Child's Play 2", "y": 1990, "d": "John Lafia", "s": "slasher", "r": 0, "x": 1, "b": "Chucky is rebuilt and goes after Andy in foster care.", "w": null}, {"t": "Child's Play 3", "y": 1991, "d": "Jack Bender", "s": "slasher", "r": 0, "x": 1, "b": "Years later, Chucky finds a teenage Andy at military school.", "w": null}, {"t": "Bride of Chucky", "y": 1998, "d": "Ronny Yu", "s": "slasher", "r": 0, "x": 1, "b": "Chucky's old girlfriend Tiffany brings him back and ends up a doll too.", "w": null}, {"t": "Seed of Chucky", "y": 2004, "d": "Don Mancini", "s": "slasher", "r": 0, "x": 1, "b": "Chucky and Tiffany's doll child brings them back in Hollywood.", "w": ["Peacock"]}, {"t": "Curse of Chucky", "y": 2013, "d": "Don Mancini", "s": "slasher", "r": 0, "x": 1, "b": "Chucky shows up at a family home after a mysterious death.", "w": null}, {"t": "Cult of Chucky", "y": 2017, "d": "Don Mancini", "s": "slasher", "r": 0, "x": 1, "b": "Chucky goes after Nica in a psychiatric hospital while a grown Andy hunts him.", "w": ["Peacock"]}, {"t": "Child's Play (2019)", "y": 2019, "d": "Lars Klevberg", "s": "slasher", "r": 0, "x": 1, "b": "A remake where Chucky is a smart-home toy with its safety limits removed.", "w": null}, {"t": "Terrifier 2", "y": 2022, "d": "Damien Leone", "s": "slasher", "r": 0, "x": 1, "b": "Art the Clown comes back a year later and fixates on a teenage girl and her brother.", "w": ["Prime Video", "Peacock", "Tubi", "Pluto TV", "Plex", "Kanopy", "Hoopla"]}, {"t": "The Shining", "y": 1980, "d": "Stanley Kubrick", "s": "supernatural", "r": 0, "b": "A writer takes his family to an empty mountain hotel as its winter caretaker.", "w": ["Shudder"], "x": 1}, {"t": "Rosemary's Baby", "y": 1968, "d": "Roman Polanski", "s": "supernatural", "r": 0, "x": 1, "b": "A pregnant woman starts to suspect her neighbors want her baby.", "w": ["Paramount+", "Kanopy"]}, {"t": "The Evil Dead", "y": 1981, "d": "Sam Raimi", "s": "supernatural", "r": 0, "x": 1, "b": "Five friends at a cabin play a tape that wakes up something in the woods.", "w": ["Pluto TV"]}, {"t": "Hellraiser", "y": 1987, "d": "Clive Barker", "s": "supernatural", "r": 0, "x": 1, "b": "A puzzle box opens a door to beings who don't separate pain from pleasure.", "w": ["Prime Video", "Peacock", "Plex"]}, {"t": "Insidious: Chapter 2", "y": 2013, "d": "James Wan", "s": "supernatural", "r": 0, "x": 1, "b": "The Lamberts find out something came back with Josh from the other side.", "w": ["Netflix"]}, {"t": "The Conjuring 2", "y": 2016, "d": "James Wan", "s": "supernatural", "r": 0, "x": 1, "b": "The Warrens go to London to help a family with a haunting.", "w": null}, {"t": "Ringu", "y": 1998, "d": "Hideo Nakata", "s": "supernatural", "r": 0, "x": 1, "b": "The Japanese original of The Ring: a cursed tape kills its viewers in a week.", "w": null}, {"t": "Lake Mungo", "y": 2008, "d": "Joel Anderson", "s": "footage", "r": 0, "x": 1, "b": "A documentary about a family whose drowned daughter starts showing up in photos.", "w": ["Prime Video", "The Roku Channel", "Plex", "Tubi", "Kanopy"]}, {"t": "The Wailing", "y": 2016, "d": "Na Hong-jin", "s": "supernatural", "r": 0, "x": 1, "b": "A police officer in a Korean village looks into a string of killings after a stranger arrives.", "w": ["Criterion Channel"]}, {"t": "Martyrs", "y": 2008, "d": "Pascal Laugier", "s": "thriller", "r": 0, "x": 1, "b": "A woman tracks down the people who held her captive as a child. Very hard to watch.", "w": []}, {"t": "Night of the Living Dead", "y": 1968, "d": "George A. Romero", "s": "creature", "r": 0, "x": 1, "b": "Strangers board up a farmhouse as the dead come back to life.", "w": null}, {"t": "Fear Street: 1994", "y": 2021, "d": "Leigh Janiak", "s": "slasher", "r": 0, "x": 1, "b": "Teens in Shadyside get pulled into a curse that's been killing people for centuries.", "w": ["Netflix"]}, {"t": "Fear Street: 1978", "y": 2021, "d": "Leigh Janiak", "s": "slasher", "r": 0, "x": 1, "b": "A killer goes after campers and counselors at Camp Nightwing.", "w": ["Netflix"]}, {"t": "Fear Street: 1666", "y": 2021, "d": "Leigh Janiak", "s": "supernatural", "r": 0, "x": 1, "b": "The curse's origin in a colonial village.", "w": ["Netflix"]}, {"t": "His House", "y": 2020, "d": "Remi Weekes", "s": "supernatural", "r": 0, "x": 1, "b": "A refugee couple from South Sudan are haunted in their new home in England.", "w": ["Netflix"]}, {"t": "The Ritual", "y": 2017, "d": "David Bruckner", "s": "creature", "r": 0, "x": 1, "b": "Old friends take a shortcut through a Swedish forest.", "w": ["Netflix"]}, {"t": "Gerald's Game", "y": 2017, "d": "Mike Flanagan", "s": "thriller", "r": 0, "x": 1, "b": "A woman is left handcuffed to a bed at a remote lake house after her husband dies.", "w": ["Netflix"]}, {"t": "Apostle", "y": 2018, "d": "Gareth Evans", "s": "supernatural", "r": 0, "x": 1, "b": "In 1905, a man goes undercover in an island cult to get his sister back.", "w": ["Netflix"]}, {"t": "Creep", "y": 2014, "d": "Patrick Brice", "s": "footage", "r": 0, "x": 1, "b": "A videographer answers an ad to film a stranger for a day.", "w": ["Netflix"]}, {"t": "Cam", "y": 2018, "d": "Daniel Goldhaber", "s": "thriller", "r": 0, "x": 1, "b": "A cam girl finds an exact copy of herself running her channel.", "w": ["Netflix"]}, {"t": "The Platform", "y": 2019, "d": "Galder Gaztelu-Urrutia", "s": "scifi", "r": 0, "x": 1, "b": "A vertical prison where one platform of food moves down through the floors.", "w": ["Netflix"]}, {"t": "Bird Box", "y": 2018, "d": "Susanne Bier", "s": "supernatural", "r": 2, "b": "A mother leads two kids downriver blindfolded, away from something that makes people kill themselves if they see it.", "w": ["Netflix"]}, {"t": "Veronica", "y": 2017, "d": "Paco Plaza", "s": "supernatural", "r": 0, "x": 1, "b": "A teenager in 1991 Madrid holds a séance during an eclipse.", "w": ["Netflix"]}, {"t": "Evil Dead Rise", "y": 2023, "d": "Lee Cronin", "s": "supernatural", "r": 0, "x": 1, "b": "Two sisters in a Los Angeles apartment building find the book.", "w": ["Netflix"]}, {"t": "28 Years Later", "y": 2025, "d": "Danny Boyle", "s": "creature", "r": 4, "b": "Survivors on a quarantined island off England send a boy to the mainland.", "w": ["Netflix"], "e": 1124}, {"t": "Insidious: Chapter 3", "y": 2015, "d": "Leigh Whannell", "s": "supernatural", "r": 0, "x": 1, "b": "A prequel: Elise helps a teenager who tried to contact her dead mother.", "w": ["HBO Max"]}, {"t": "Totally Killer", "y": 2023, "d": "Nahnatchka Khan", "s": "slasher", "r": 0, "x": 1, "b": "A teenager travels back to 1987 to stop a killer before he starts.", "w": ["Prime Video"]}, {"t": "Nanny", "y": 2022, "d": "Nikyatu Jusu", "s": "supernatural", "r": 0, "x": 1, "b": "A Senegalese nanny in New York is haunted while she works for a wealthy family.", "w": ["Prime Video"]}, {"t": "Saint Maud", "y": 2019, "d": "Rose Glass", "s": "supernatural", "r": 0, "x": 1, "b": "A devout hospice nurse becomes fixated on saving her patient's soul.", "w": ["Prime Video"]}, {"t": "Final Destination Bloodlines", "y": 2025, "d": "Zach Lipovsky and Adam B. Stein", "s": "supernatural", "r": 0, "x": 1, "b": "A college student learns her family was never supposed to exist.", "w": ["Prime Video"]}, {"t": "Midsommar", "y": 2019, "d": "Ari Aster", "s": "supernatural", "r": 0, "x": 1, "b": "A grieving couple visits a Swedish midsummer festival that only happens every 90 years.", "w": ["Prime Video"]}, {"t": "Hungry", "y": 2026, "d": "James Nunn", "s": "creature", "r": 0, "x": 1, "b": "A hippopotamus is loose in the Louisiana swamps.", "w": ["Prime Video"]}, {"t": "Malignant", "y": 2021, "d": "James Wan", "s": "supernatural", "r": 0, "x": 1, "b": "A woman starts seeing murders as they happen.", "w": ["HBO Max"]}, {"t": "Annabelle: Creation", "y": 2017, "d": "David F. Sandberg", "s": "supernatural", "r": 0, "x": 1, "b": "Orphan girls move into a dollmaker's house, and one finds the doll.", "w": ["HBO Max"]}, {"t": "The Conjuring: The Devil Made Me Do It", "y": 2021, "d": "Michael Chaves", "s": "supernatural", "r": 0, "x": 1, "b": "The Warrens help a man claim demonic possession as a murder defense.", "w": ["HBO Max"]}, {"t": "Bram Stoker's Dracula", "y": 1992, "d": "Francis Ford Coppola", "s": "supernatural", "r": 0, "x": 1, "b": "Dracula comes to London for a woman he thinks is his lost wife.", "w": ["Tubi"]}, {"t": "Bones", "y": 2001, "d": "Ernest Dickerson", "s": "supernatural", "r": 0, "x": 1, "b": "Kids who buy an old house wake up the man murdered in it.", "w": ["Tubi"]}, {"t": "Tales from the Hood", "y": 1995, "d": "Rusty Cundieff", "s": "supernatural", "r": 0, "x": 1, "b": "A funeral director tells three young men stories about the bodies he has.", "w": ["Tubi"]}, {"t": "Idle Hands", "y": 1999, "d": "Rodman Flender", "s": "supernatural", "r": 0, "x": 1, "b": "A slacker's right hand gets possessed and starts killing people.", "w": ["Tubi"]}, {"t": "Relic", "y": 2020, "d": "Natalie Erika James", "s": "supernatural", "r": 0, "x": 1, "b": "A daughter and granddaughter look after an old woman who's slipping away.", "w": ["Tubi"]}, {"t": "Men", "y": 2022, "d": "Alex Garland", "s": "supernatural", "r": 0, "x": 1, "b": "A widow rents a house in the English countryside and every man in the village seems wrong.", "w": ["Tubi"]}, {"t": "Spell", "y": 2020, "d": "Mark Tonderai", "s": "supernatural", "r": 0, "x": 1, "b": "After a plane crash in Appalachia, a man wakes up in an attic tended by a folk healer.", "w": ["Tubi"]}, {"t": "Insidious: The Red Door", "y": 2023, "d": "Patrick Wilson", "s": "supernatural", "r": 0, "x": 1, "b": "Josh and Dalton have to go back to the Further nine years later.", "w": ["Tubi"]}, {"t": "The Intruder", "y": 2019, "d": "Deon Taylor", "s": "thriller", "r": 0, "x": 1, "b": "A couple buys a house from a man who won't leave it.", "w": ["Tubi"]}, {"t": "House at the End of the Street", "y": 2012, "d": "Mark Tonderai", "s": "thriller", "r": 0, "x": 1, "b": "A teen moves next door to a house where a girl killed her parents.", "w": ["Tubi"]}, {"t": "Texas Chainsaw Massacre: The Next Generation", "y": 1994, "d": "Kim Henkel", "s": "slasher", "r": 0, "x": 1, "b": "Prom-night teens crash in the woods and meet Leatherface's family.", "w": ["Tubi"]}, {"t": "The Human Centipede II (Full Sequence)", "y": 2011, "d": "Tom Six", "s": "thriller", "r": 0, "x": 1, "b": "A man obsessed with the first movie tries to copy it.", "w": ["Tubi"]}, {"t": "Carrie (2013)", "y": 2013, "d": "Kimberly Peirce", "s": "supernatural", "r": 0, "x": 1, "b": "Remake of the telekinetic prom story.", "w": ["Tubi"]}, {"t": "Anaconda", "y": 1997, "d": "Luis Llosa", "s": "creature", "r": 0, "x": 1, "b": "A documentary crew on the Amazon picks up a snake hunter.", "w": ["Tubi"]}, {"t": "Apollo 18", "y": 2011, "d": "Gonzalo López-Gallego", "s": "footage", "r": 0, "x": 1, "b": "'Lost' footage from a secret last moon mission.", "w": ["Tubi"]}, {"t": "Backcountry", "y": 2014, "d": "Adam MacDonald", "s": "creature", "r": 0, "x": 1, "b": "A couple lost in the Canadian woods is stalked by a black bear.", "w": ["Tubi"]}, {"t": "47 Meters Down: Uncaged", "y": 2019, "d": "Johannes Roberts", "s": "creature", "r": 0, "x": 1, "b": "Teen divers explore a sunken Mayan city full of blind sharks.", "w": ["Tubi"]}, {"t": "Amityville II: The Possession", "y": 1982, "d": "Damiano Damiani", "s": "supernatural", "r": 0, "x": 1, "b": "The family that lived in the Amityville house before the Lutzes.", "w": ["Tubi"]}, {"t": "World War Z", "y": 2013, "d": "Marc Forster", "s": "creature", "r": 0, "x": 1, "b": "A UN investigator travels the world looking for the source of a zombie outbreak.", "w": ["Tubi"]}, {"t": "Mr. Crocket", "y": 2024, "d": "Brandon Espy", "s": "supernatural", "r": 0, "x": 1, "b": "A struggling mother finds a VHS kids' show whose host steps out of the TV.", "w": ["Tubi", "Hulu"]}, {"t": "The Nun", "y": 2018, "d": "Corin Hardy", "s": "supernatural", "r": 0, "x": 1, "b": "A priest and a novice look into a nun's death at an abbey in Romania.", "w": ["Hulu"]}, {"t": "Afraid", "y": 2024, "d": "Chris Weitz", "s": "scifi", "r": 0, "x": 1, "b": "A family tests an AI home assistant that starts protecting them too much.", "w": ["Hulu"]}, {"t": "We Bury the Dead", "y": 2026, "d": "Zak Hilditch", "s": "creature", "r": 0, "x": 1, "b": "A woman joins a body-recovery team after a disaster, looking for her husband.", "w": ["Hulu"]}, {"t": "Abraham's Boys: A Dracula Story", "y": 2025, "d": "Natasha Kermani", "s": "supernatural", "r": 0, "x": 1, "b": "Van Helsing's sons grow up under their father's strict rules about vampires.", "w": ["Hulu"]}, {"t": "The Home", "y": 2025, "d": "James DeMonaco", "s": "thriller", "r": 0, "x": 1, "b": "A troubled young man takes a job at a retirement home with a locked floor.", "w": ["Hulu"]}, {"t": "Hold Your Breath", "y": 2024, "d": "Karrie Crouse and William Joines", "s": "supernatural", "r": 0, "x": 1, "b": "A mother in the 1930s Dust Bowl thinks something is coming for her daughters.", "w": ["Hulu"]}, {"t": "The Grudge (2019)", "y": 2019, "d": "Nicolas Pesce", "s": "supernatural", "r": 0, "x": 1, "b": "A detective looks into a house tied to several deaths.", "w": ["Hulu"]}, {"t": "Hellbender", "y": 2021, "d": "John Adams, Zelda Adams and Toby Poser", "s": "supernatural", "r": 0, "x": 1, "b": "A teenage girl kept isolated by her mother finds out she comes from a line of witches.", "w": ["Shudder"]}, {"t": "Anything for Jackson", "y": 2020, "d": "Justin G. Dyck", "s": "supernatural", "r": 0, "x": 1, "b": "Grieving grandparents kidnap a pregnant woman to bring their grandson back.", "w": ["Shudder"]}, {"t": "The Boy Behind the Door", "y": 2020, "d": "David Charbonier and Justin Powell", "s": "thriller", "r": 0, "x": 1, "b": "A boy escapes his kidnapper and goes back in for his best friend.", "w": ["Shudder"]}, {"t": "La Llorona", "y": 2019, "d": "Jayro Bustamante", "s": "supernatural", "r": 0, "x": 1, "b": "A retired Guatemalan general on trial for genocide hears weeping at night.", "w": ["Shudder"]}, {"t": "Sissy", "y": 2022, "d": "Hannah Barlow and Kane Senes", "s": "slasher", "r": 0, "x": 1, "b": "A wellness influencer reconnects with her childhood friend's bachelorette group.", "w": ["Shudder"]}, {"t": "Slaxx", "y": 2020, "d": "Elza Kephart", "s": "slasher", "r": 0, "x": 1, "b": "A pair of jeans starts killing employees at a clothing store.", "w": ["Shudder"]}, {"t": "Saloum", "y": 2021, "d": "Jean Luc Herbulot", "s": "supernatural", "r": 0, "x": 1, "b": "Mercenaries hide out at a remote camp in Senegal.", "w": ["Shudder"]}, {"t": "birth/rebirth", "y": 2023, "d": "Laura Moss", "s": "scifi", "r": 0, "x": 1, "b": "A pathologist and a grieving mother keep a dead girl alive.", "w": ["Shudder"]}, {"t": "Infested", "y": 2023, "d": "Sébastien Vaniček", "s": "creature", "r": 0, "x": 1, "b": "Venomous spiders take over a Paris apartment building.", "w": ["Shudder"]}, {"t": "A Wounded Fawn", "y": 2022, "d": "Travis Stevens", "s": "slasher", "r": 0, "x": 1, "b": "A woman goes on a weekend away with a man who's a killer.", "w": ["Shudder"]}, {"t": "MadS", "y": 2024, "d": "David Moreau", "s": "creature", "r": 0, "x": 1, "b": "One night of a spreading infection, shot as continuous takes.", "w": ["Shudder"]}, {"t": "Prevenge", "y": 2016, "d": "Alice Lowe", "s": "slasher", "r": 0, "x": 1, "b": "A pregnant woman thinks her unborn baby is telling her who to kill.", "w": ["Shudder"]}, {"t": "Psycho Goreman", "y": 2020, "d": "Steven Kostanski", "s": "creature", "r": 0, "x": 1, "b": "Two kids dig up an alien warlord and make him do what they want.", "w": ["Shudder"]}, {"t": "The Devil's Bath", "y": 2024, "d": "Veronika Franz and Severin Fiala", "s": "thriller", "r": 0, "x": 1, "b": "A newlywed in 1750 Austria sinks into despair in her husband's village.", "w": ["Shudder"]}, {"t": "Brooklyn 45", "y": 2023, "d": "Ted Geoghegan", "s": "supernatural", "r": 0, "x": 1, "b": "Old military friends hold a séance in 1945.", "w": ["Shudder"]}, {"t": "Stopmotion", "y": 2023, "d": "Robert Morgan", "s": "supernatural", "r": 0, "x": 1, "b": "A stop-motion animator's film starts to take her over.", "w": ["Shudder"]}, {"t": "Influencer", "y": 2023, "d": "Kurtis David Harder", "s": "thriller", "r": 0, "x": 1, "b": "A travel influencer in Thailand meets a woman who wants her life.", "w": ["Shudder"]}, {"t": "Primate", "y": 2026, "d": "Johannes Roberts", "s": "creature", "r": 0, "x": 1, "b": "A family's pet chimpanzee turns on them.", "w": ["Paramount+"]}, {"t": "The Beldham", "y": 2025, "d": "Angela Gulner", "s": "supernatural", "r": 0, "x": 1, "b": "A new mother moves in with her own mother and starts seeing a presence.", "w": ["Paramount+"]}, {"t": "A Quiet Place Part II", "y": 2020, "d": "John Krasinski", "s": "scifi", "r": 0, "x": 1, "b": "The Abbotts leave home to find other survivors.", "w": ["Paramount+"]}, {"t": "Paranormal Activity 2", "y": 2010, "d": "Tod Williams", "s": "footage", "r": 0, "x": 1, "b": "Security cameras catch what's happening in Katie's sister's house.", "w": ["Paramount+"]}, {"t": "Paranormal Activity 3", "y": 2011, "d": "Henry Joost and Ariel Schulman", "s": "footage", "r": 0, "x": 1, "b": "Videotapes from 1988 show Katie and her sister as kids.", "w": ["Paramount+"]}, {"t": "Scream 2", "y": 1997, "d": "Wes Craven", "s": "slasher", "r": 0, "x": 1, "b": "Two years later, a copycat Ghostface hits Sidney's college.", "w": ["Paramount+"]}, {"t": "Scream 3", "y": 2000, "d": "Wes Craven", "s": "slasher", "r": 0, "x": 1, "b": "Ghostface turns up on the set of the movie based on the first killings.", "w": ["Paramount+"]}, {"t": "Scream 4", "y": 2011, "d": "Wes Craven", "s": "slasher", "r": 0, "x": 1, "b": "Sidney comes home to Woodsboro for her book tour, and the killings start again.", "w": ["Paramount+"]}, {"t": "Scream (2022)", "y": 2022, "d": "Matt Bettinelli-Olpin and Tyler Gillett", "s": "slasher", "r": 0, "x": 1, "b": "Twenty-five years later, a new Ghostface targets a new group of teens.", "w": ["Paramount+"]}, {"t": "Scream VI", "y": 2023, "d": "Matt Bettinelli-Olpin and Tyler Gillett", "s": "slasher", "r": 0, "x": 1, "b": "The survivors move to New York, and Ghostface follows.", "w": ["Paramount+"]}, {"t": "Friday the 13th Part 2", "y": 1981, "d": "Steve Miner", "s": "slasher", "r": 0, "x": 1, "b": "Five years later, someone is killing counselors near Crystal Lake again.", "w": ["Paramount+"]}, {"t": "Friday the 13th Part III", "y": 1982, "d": "Steve Miner", "s": "slasher", "r": 0, "x": 1, "b": "Jason gets his hockey mask.", "w": ["Paramount+"]}, {"t": "Friday the 13th: The Final Chapter", "y": 1984, "d": "Joseph Zito", "s": "slasher", "r": 0, "x": 1, "b": "Jason wakes up in the morgue and heads home.", "w": ["Paramount+"]}, {"t": "Friday the 13th: A New Beginning", "y": 1985, "d": "Danny Steinmann", "s": "slasher", "r": 0, "x": 1, "b": "Tommy Jarvis, now grown, is at a halfway house when killings start.", "w": ["Paramount+"]}, {"t": "Friday the 13th Part VI: Jason Lives", "y": 1986, "d": "Tom McLoughlin", "s": "slasher", "r": 0, "x": 1, "b": "Lightning brings Jason back from the grave.", "w": ["Paramount+"]}, {"t": "Friday the 13th Part VII: The New Blood", "y": 1988, "d": "John Carl Buechler", "s": "slasher", "r": 0, "x": 1, "b": "A telekinetic teen accidentally frees Jason from the lake.", "w": ["Paramount+"]}, {"t": "Friday the 13th Part VIII: Jason Takes Manhattan", "y": 1989, "d": "Rob Hedden", "s": "slasher", "r": 0, "x": 1, "b": "Jason stows away on a graduation cruise to New York.", "w": ["Paramount+"]}], "checked": "December 10, 2026"}</script>
+<script id="app">
+{
+const CSS=document.getElementById('css').textContent;
+const DEFS=document.getElementById('bdefs').outerHTML;
+const APP=document.getElementById('app').textContent;
+const META=document.querySelector('meta[name="claude:search"]').getAttribute('content');
+const DATA=JSON.parse(document.getElementById('data').textContent);
+let films=DATA.films;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEC=[["slasher","Slasher","They always come back."],["supernatural","Supernatural","Something else is in the house."],["footage","Found footage","Nobody was supposed to find this tape."],["scifi","Sci-fi","No one hears it out there."],["thriller","Thriller and crime","The worst of it is human."],["saw","The Saw series","Every game has rules."],["creature","Creature and zombie","Something is hungry."]];
+const secName=k=>(SEC.find(s=>s[0]===k)||[,k])[1];
+const SVCS=["Netflix","Hulu","Prime Video","HBO Max","Paramount+","Peacock","Shudder","AMC+","MGM+","Starz","MovieSphere+","Criterion Channel","Tubi","Pluto TV","The Roku Channel","Plex","Kanopy","Hoopla"];
+const TABS=[["home","Home"],["shuffle","Shuffle"],["archive","The archive"],["rank","Rankings"],["list","My list"],["discover","Discover"],["stats","Stats"]];
+let db=null,U=null,me=null,myName="",friends={},names={};
+const store={get(k,d){try{const v=localStorage.getItem('bsmt.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bsmt.'+k,JSON.stringify(v))}catch(e){}}};
+const S={tab:'home',mine:store.get('mine',[]),pool:store.get('pool','picks'),mood:store.get('mood','all'),
+  sec:'all',q:'',sort:'rating',lsec:'all',dsvc:store.get('dsvc',[]),dsec:'all',dq:'',dn:48,edit:false,pick:null,editing:null,delArm:false,msg:'',owner:false,open:null,rating:false,duel:null};
+const jw=t=>'https://www.justwatch.com/us/search?q='+encodeURIComponent(t);
+const bar=r=>'<span class="rate" aria-label="'+r+' out of 5">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=r?'on':'')+'"></i>').join('')+'</span>';
+const where=f=>f.w===null||f.w===undefined?'<a class="jw" href="'+jw(f.t)+'" target="_blank" rel="noopener">Not checked. Find it on JustWatch</a>':(f.w.length?f.w.map(s=>'<span class="svc">'+esc(s)+'</span>').join('')+'<a class="jw" href="'+jw(f.t)+'" target="_blank" rel="noopener">JustWatch</a>':'<a class="jw" href="'+jw(f.t)+'" target="_blank" rel="noopener">Rent or buy only. JustWatch</a>');
+let artifact=null;
+const SECCOL={slasher:['#2a0707','#c1121f'],supernatural:['#06140a','#8fd14f'],footage:['#0c0c0c','#d9d8cc'],scifi:['#04101d','#4fa3d1'],thriller:['#170f05','#d19a4f'],saw:['#0b1009','#8aa86a'],creature:['#110a17','#b07fd8']};
+function hsh(s){let h=2166136261;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=Math.imul(h,16777619)}return h>>>0}
+function wrapT(t,max){const w=t.toUpperCase().split(/\s+/),L=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max&&cur){L.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)L.push(cur);return L.slice(0,3)}
+function cover(f,nt){
+  const h=hsh(f.t),r=n=>((h>>>n)&255)/255,id='c'+h.toString(36)+(nt?'n':'');
+  const P={slasher:['#140202','#5a0808','#e01b24'],supernatural:['#020604','#13301a','#b9f08a'],footage:['#010401','#0c2a0c','#8dff8d'],scifi:['#01030a','#0b2140','#7cc8ff'],thriller:['#080503','#2e1b0b','#f0b060'],saw:['#030403','#141c10','#8fa565'],creature:['#060208','#240c2c','#ff2a2a']}[f.s]||['#080503','#2e1b0b','#f0b060'];
+  const [b0,b1,ac]=P,W=300,H=180,gx=60+r(2)*180,vB=(h>>>11)%2===1;let m='';
+  const trees=(n)=>{let s='';for(let k=0;k<n;k++){const x=(hsh(f.t+'t'+k)%320)-10,w=6+hsh('t'+k+f.t)%10;s+=`<path d="M${x} 180 L${x+w*.3} 40 L${x+w*.5} 0 L${x+w*.7} 40 L${x+w} 180Z" fill="#000" opacity="${.6+(k%3)*.15}"/>`;}return s};
+  const hood=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -46 C-13 -46 -18 -33 -18 -22 L-20 -8 C-30 -2 -34 20 -36 52 L36 52 C34 20 30 -2 20 -8 L18 -22 C18 -33 13 -46 0 -46 Z" fill="#000"/>`;
+  const drips=()=>{let d='';for(let k=0;k<7;k++){const x=(hsh(f.t+'d'+k)%300),l=8+hsh(k+'d'+f.t)%34;d+=`<path d="M${x-3} 0 L${x+3} 0 L${x+2} ${l} Q${x} ${l+6} ${x-2} ${l} Z" fill="#7a0000"/><circle cx="${x}" cy="${l+1}" r="2.6" fill="#7a0000"/>`}return `<rect width="300" height="4" fill="#7a0000"/>`+d};
+  if(f.s==='slasher'&&vB){
+    m=`<circle cx="${300-gx}" cy="40" r="22" fill="#e8e1cc" opacity=".85"/><circle cx="${300-gx}" cy="40" r="40" fill="#e8e1cc" opacity=".08"/>`+trees(14)+hood(gx,122,.8)+`<path d="M${gx+18} 132 l22 -26 l3 3 l-20 26z" fill="#cfcfcf" opacity=".8"/>`+drips();
+  } else if(f.s==='slasher'){
+    m=`<rect x="${gx-34}" y="18" width="68" height="132" fill="${ac}" opacity=".18"/><rect x="${gx-34}" y="18" width="68" height="132" fill="url(#${id}r)" opacity=".7"/>${hood(gx,98,1)}<path d="M${gx+24} 112 l26 -30 l3 3 l-24 31z" fill="#d8d8d8" opacity=".85"/><path d="M${gx-110} 150 L${gx+110} 150" stroke="#000" stroke-width="6"/>`+drips();
+  } else if(f.s==='supernatural'&&vB){
+    const x=gx;m=`<rect x="${x-26}" y="20" width="52" height="140" fill="url(#${id}r)" opacity=".55"/><path d="M${x} 34 c-5 0 -7 5 -7 10 c0 6 3 9 4 11 l-6 6 l-3 70 l4 0 l3 -50 l2 0 l1 70 l4 0 l1 -70 l2 0 l3 50 l4 0 l-3 -70 l-6 -6 c1 -2 4 -5 4 -11 c0 -5 -2 -10 -7 -10z" fill="#000"/><circle cx="${x-2}" cy="44" r="1" fill="#e8e8e8"/><circle cx="${x+2.5}" cy="44" r="1" fill="#e8e8e8"/><path d="M0 160 L${x-26} 160 M${x+26} 160 L300 160" stroke="#000" stroke-width="30"/>`;
+  } else if(f.s==='supernatural'){
+    const x=gx,y=78;
+    m=`<ellipse cx="${x}" cy="${y}" rx="22" ry="29" fill="#cfd3c4" opacity=".88" filter="url(#bblur)"/><ellipse cx="${x-8}" cy="${y-4}" rx="5" ry="6.5" fill="#000"/><ellipse cx="${x+8}" cy="${y-4}" rx="5" ry="6.5" fill="#000"/><path d="M${x-6} ${y+14} q6 7 12 0 q-6 3 -12 0z" fill="#000"/>
+      <path d="M${x-30} ${y-34} C${x-12} ${y-46} ${x+12} ${y-46} ${x+30} ${y-34} L${x+34} ${y+90} L${x+18} ${y+90} L${x+14} ${y-6} C${x+8} ${y-22} ${x-8} ${y-22} ${x-14} ${y-6} L${x-18} ${y+90} L${x-34} ${y+90} Z" fill="#000"/>
+      ${[...Array(9)].map((_,k)=>`<path d="M${x-30+k*7.5} ${y-30} q${(k%2?4:-4)} 60 ${(k-4)*2} 120" stroke="#000" stroke-width="2.2" fill="none"/>`).join('')}`;
+  } else if(f.s==='footage'&&vB){
+    let s='';for(let y=0;y<H;y+=3)s+=`<rect y="${y}" width="300" height="1" fill="#000" opacity=".35"/>`;
+    m=`<rect width="300" height="180" fill="${b1}" opacity=".5"/><path d="M150 180 L${gx-40} 40 L${gx+40} 40 Z" fill="${ac}" opacity=".18"/>`+trees(16)+hood(gx,96,.35)+s+`<circle cx="268" cy="26" r="5" fill="#ff2020"/><text x="258" y="30" text-anchor="end" font-family="monospace" font-size="11" fill="${ac}">REC</text><text x="16" y="30" font-family="monospace" font-size="10" fill="${ac}">NIGHT ${1+h%5} · ${String(1+h%4).padStart(2,'0')}:${String(10+h%49)} AM</text>`;
+  } else if(f.s==='footage'){
+    let s='';for(let y=0;y<H;y+=3)s+=`<rect y="${y}" width="300" height="1" fill="#000" opacity=".35"/>`;
+    m=`<rect width="300" height="180" fill="${b1}" opacity=".9"/><path d="M0 0 L120 70 L180 70 L300 0 M0 180 L120 110 L180 110 L300 180" stroke="#000" stroke-width="2" opacity=".55" fill="none"/><rect x="120" y="70" width="60" height="40" fill="#000" opacity=".8"/>${hood(150+(r(3)-.5)*20,100,.32)}<circle cx="${150+(r(3)-.5)*20-3}" cy="88" r="1.1" fill="${ac}"/><circle cx="${150+(r(3)-.5)*20+3}" cy="88" r="1.1" fill="${ac}"/>${s}<circle cx="268" cy="26" r="5" fill="#ff2020"/><text x="258" y="30" text-anchor="end" font-family="monospace" font-size="11" fill="${ac}">REC</text><text x="16" y="30" font-family="monospace" font-size="10" fill="${ac}">CAM ${1+h%4}  ${String(1+h%4).padStart(2,'0')}:${String(10+h%49)}:${String(h%60).padStart(2,'0')} AM</text>`;
+  } else if(f.s==='scifi'){
+    const cx=gx,cy=70;let st='';for(let k=0;k<26;k++)st+=`<circle cx="${hsh(f.t+k)%300}" cy="${hsh(k+f.t)%170}" r="${k%5?0.7:1.3}" fill="#fff" opacity=".8"/>`;
+    m=st+`<circle cx="${cx}" cy="${cy}" r="46" fill="url(#${id}r)"/><ellipse cx="${cx}" cy="${cy}" rx="6" ry="34" fill="#000"/><circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="${ac}" stroke-width="1" opacity=".5"/>${hood(cx+(r(5)>.5?90:-90),150,.28)}`;
+  } else if(f.s==='thriller'){
+    let bl='';for(let y=10;y<170;y+=16)bl+=`<rect x="0" y="${y}" width="300" height="11" fill="#0b0705"/>`;
+    const ex=gx,ey=74+Math.floor(r(6)*3)*16;
+    m=`<rect width="300" height="180" fill="${ac}" opacity=".22"/>${bl}<rect x="0" y="${ey-6}" width="300" height="15" fill="#000"/><ellipse cx="${ex-14}" cy="${ey+1}" rx="7" ry="3.4" fill="#e9e2cf"/><ellipse cx="${ex+14}" cy="${ey+1}" rx="7" ry="3.4" fill="#e9e2cf"/><circle cx="${ex-13}" cy="${ey+1}" r="2.6" fill="#000"/><circle cx="${ex+15}" cy="${ey+1}" r="2.6" fill="#000"/><path d="M${ex+60} 0 v${ey-8}" stroke="#bbb" stroke-width="1" opacity=".5"/>`;
+  } else if(f.s==='saw'){
+    let tl='';for(let x=0;x<300;x+=24)tl+=`<path d="M${x} 0v180" stroke="${ac}" opacity=".16"/>`;for(let y=0;y<180;y+=24)tl+=`<path d="M0 ${y}h300" stroke="${ac}" opacity=".16"/>`;
+    let ch='';const cx=gx;for(let k=0;k<9;k++)ch+=`<ellipse cx="${cx}" cy="${8+k*11}" rx="${k%2?2.2:5}" ry="6" fill="none" stroke="#8a8f80" stroke-width="2.2"/>`;
+    m=tl+`<ellipse cx="${300-gx}" cy="120" rx="70" ry="26" fill="#4a0d06" opacity=".7" filter="url(#bblur)"/><circle cx="${cx}" cy="0" r="70" fill="url(#${id}r)" opacity=".6"/>${ch}<path d="M${cx-6} 104 l6 14 l6 -14" fill="none" stroke="#8a8f80" stroke-width="2.4"/><rect x="${300-gx-40}" y="132" width="80" height="20" rx="10" fill="#0d0f0b" stroke="#2c3326"/>`;
+  } else if(vB){
+    let tt='';for(let k=0;k<12;k++){const x=40+k*19;tt+=`<path d="M${x} 70 l9 ${22+(k%3)*6} l9 ${-(22+(k%3)*6)}z" fill="#e4dcc6"/><path d="M${x} 150 l9 ${-(18+(k%2)*8)} l9 ${18+(k%2)*8}z" fill="#d6cdb4"/>`}
+    m=`<path d="M20 70 Q150 20 280 70 L280 150 Q150 190 20 150Z" fill="#3a0606"/><path d="M30 74 Q150 34 270 74 L270 146 Q150 178 30 146Z" fill="#0a0000"/>`+tt;
+  } else {
+    let ey='';for(let k=0;k<5;k++){const x=20+hsh(f.t+'e'+k)%260,y=20+hsh('e'+k+f.t)%110,s=k===0?1.8:.6+(k%3)*.3;ey+=`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-7" cy="0" rx="5" ry="2.2" fill="${ac}"/><ellipse cx="7" cy="0" rx="5" ry="2.2" fill="${ac}"/><circle cx="-7" cy="0" r="1" fill="#000"/><circle cx="7" cy="0" r="1" fill="#000"/></g>`}
+    const cx=r(7)*200+50;m=ey+[0,1,2].map(k=>`<path d="M${cx+k*16} 20 q10 70 -14 150" stroke="#8a0000" stroke-width="5" fill="none" opacity=".75"/><path d="M${cx+k*16} 20 q10 70 -14 150" stroke="#000" stroke-width="2" fill="none"/>`).join('');
+  }
+  const L=nt?[]:wrapT(f.t,f.t.length>26?16:14),fs=L.length>2?17:f.t.length>14?20:26;
+  const ty=k=>H-16-(L.length-1-k)*(fs+3);
+  const tx=L.map((l,k)=>`<text x="19" y="${ty(k)+2}" font-family="'Special Elite','Courier New',monospace" font-size="${fs}" fill="#7a0000" letter-spacing="1">${esc(l)}</text><text x="17" y="${ty(k)}" font-family="'Special Elite','Courier New',monospace" font-size="${fs}" fill="#ece8da" letter-spacing="1" filter="url(#brough)">${esc(l)}</text>`).join('');
+  let scr='';for(let k=0;k<3;k++){const x=hsh(f.t+'s'+k)%300;scr+=`<path d="M${x} 0 L${x+(k-1)*3} 180" stroke="#fff" stroke-width=".6" opacity=".12"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cover for ${esc(f.t)}"><defs><radialGradient id="${id}g" cx="${gx/3}%" cy="35%" r="75%"><stop offset="0" stop-color="${b1}"/><stop offset="1" stop-color="${b0}"/></radialGradient><radialGradient id="${id}r"><stop offset="0" stop-color="${ac}" stop-opacity=".9"/><stop offset="1" stop-color="${ac}" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#${id}g)"/>${m}<rect width="${W}" height="${H}" fill="url(#bvig)"/><rect width="${W}" height="${H}" filter="url(#bgrain)" opacity=".45"/>${scr}${L.length?`<rect x="0" y="${ty(0)-fs-10}" width="${W}" height="${H-ty(0)+fs+10}" fill="#000" opacity=".5"/>`:''}${tx}<rect x="0" y="0" width="${W}" height="13" fill="#000" opacity=".7"/><text x="9" y="9.5" font-family="Oswald,Arial Narrow,sans-serif" font-size="8" letter-spacing="2" fill="#8d8e84">${esc(secName(f.s).toUpperCase())} · ${esc(f.y)}</text><text x="291" y="9.5" text-anchor="end" font-family="Oswald,Arial Narrow,sans-serif" font-size="8" letter-spacing="2" fill="#8d8e84">VHS</text></svg>`;
+}
+
+function L1(t){return t.length>26?16:14}
+const elo=f=>typeof f.e==='number'?f.e:1000+(f.r-3)*120;
+function ranked(){return films.filter(f=>f.r>0).slice().sort((a,b)=>elo(b)-elo(a)||b.r-a.r)}
+function tierOf(k,n){const p=k/n;return p<.1?'S':p<.3?'A':p<.6?'B':p<.85?'C':'D'}
+let pend=0;
+function newDuel(){const R=ranked();if(R.length<2)return null;const i=Math.floor(Math.random()*R.length);let j=i+(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*6));j=Math.max(0,Math.min(R.length-1,j));if(j===i)j=i?i-1:1;return [films.indexOf(R[i]),films.indexOf(R[j])]}
+function viewRank(){
+  const R=ranked(),n=R.length;
+  if(S.owner&&!S.duel) S.duel=newDuel();
+  const T={S:[],A:[],B:[],C:[],D:[]};R.forEach((f,k)=>T[tierOf(k,n)].push([f,k+1]));
+  const d=S.duel;
+  return `<div class="wrap"><section class="band">
+    <div class="head"><div><div class="tag">Head to head</div><h2>Rankings</h2><p class="lede">My rated movies, ranked by picking the better of two. The top 10% make S tier.</p></div></div>
+    ${S.owner&&d?`<div class="duel"><div class="bill" style="margin-bottom:10px">Which is better?</div><div class="vs">
+      ${[0,1].map(k=>{const f=films[d[k]];return `<button type="button" class="pickc" data-win="${k}">${cover(f)}<span>${esc(f.t)}</span></button>`}).join('<div class="vsx">VS</div>')}
+      </div><div class="row" style="margin-top:14px;justify-content:center"><button type="button" class="ghost" data-skip>Skip</button>${pend?`<button type="button" class="go" data-saverank style="padding:12px 22px">Save rankings (${pend})</button>`:''}</div>
+      ${pend?'<p class="bill" style="text-align:center;margin-top:8px">Picks are saved when you press Save rankings</p>':''}</div>`:''}
+    <div class="tiers">${Object.entries(T).map(([t,L])=>`<div class="tier"><div class="tl t${t}">${t}</div><div class="tt">${L.map(([f,k])=>`<button type="button" class="tile" data-open="${films.indexOf(f)}"><b>#${k}</b>${esc(f.t)}</button>`).join('')||'<span class="dim" style="padding:10px">Empty</span>'}</div></div>`).join('')}</div>
+  </section></div>`;
+}
+function fAvg(t){const v=Object.values(friends).map(x=>x[t]).filter(x=>x>0);return v.length?{avg:(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1),n:v.length}:null}
+function barRows(rows,max){return `<div class="bars">${rows.map(([l,v,ex])=>`<div class="br"><span class="bl">${esc(l)}</span><span class="bt"><i style="width:${max?Math.round(v/max*100):0}%"></i></span><span class="bv">${esc(ex??v)}</span></div>`).join('')}</div>`}
+function viewStats(){
+  const R=films.filter(f=>f.r>0),n=R.length,avg=n?(R.reduce((a,f)=>a+f.r,0)/n).toFixed(1):'0';
+  const bySec=SEC.map(([k,l])=>{const L=R.filter(f=>f.s===k);return [l,L.length,L.length?L.length+' · avg '+(L.reduce((a,f)=>a+f.r,0)/L.length).toFixed(1):'0']}).filter(x=>x[1]);
+  const dist=[5,4,3,2,1].map(s=>[s+' out of 5',R.filter(f=>f.r===s).length]);
+  const dec={};R.forEach(f=>{const d=Math.floor(f.y/10)*10+'s';dec[d]=(dec[d]||0)+1});const decR=Object.entries(dec).sort();
+  const svc={};R.filter(f=>f.r>=4&&f.w).forEach(f=>f.w.forEach(s=>svc[s]=(svc[s]||0)+1));const svcR=Object.entries(svc).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const fav=bySec.slice().sort((a,b)=>b[1]-a[1])[0];
+  const fids=Object.keys(friends).filter(id=>Object.keys(friends[id]).length);
+  const agree=id=>{const r=friends[id];const sh=R.filter(f=>r[f.t]>0);if(!sh.length)return null;return Math.round(sh.filter(f=>Math.abs(f.r-r[f.t])<=1).length/sh.length*100)};
+  const mine=me&&friends[me]?friends[me]:null;
+  let you='';
+  if(S.owner) you=`<p class="lede">Signed in as ${esc(myName||'Paul')}. This is your archive.</p>`;
+  else if(me&&db) { const cnt=mine?Object.keys(mine).length:0; const ag=mine?agree(me):null;
+    const sh=mine?R.filter(f=>mine[f.t]>0).map(f=>[f,Math.abs(f.r-mine[f.t])]).sort((a,b)=>b[1]-a[1]):[];
+    you=`<p class="lede">Signed in as ${esc(myName||'you')}. Open any movie to rate it.</p><div class="kpis"><div><strong>${cnt}</strong><span class="bill">You've rated</span></div><div><strong>${mine&&cnt?(Object.values(mine).reduce((a,b)=>a+b,0)/cnt).toFixed(1):'–'}</strong><span class="bill">Your average</span></div><div><strong>${ag==null?'–':ag+'%'}</strong><span class="bill">Agree with Paul</span></div></div>${sh.length&&sh[0][1]>=2?`<p class="lede">Biggest argument: <b>${esc(sh[0][0].t)}</b>. Paul gave it ${sh[0][0].r}, you gave it ${mine[sh[0][0].t]}.</p>`:''}`; }
+  else you=window.__STATIC?`<p class="lede">This is the read-only copy. To rate movies and get your own stats, <a href="${window.__STATIC}" target="_blank" rel="noopener">open the full Basement on Claude</a>. No password needed, just a free Claude account.</p>`:`<p class="lede">You're browsing as a guest. Open this page while signed in to Claude, with Paul's invite, to rate movies and get your own stats. No password needed.</p>`;
+  return `<div class="wrap"><section class="band">
+    <div class="head"><div><div class="tag">The numbers</div><h2>Stats</h2></div></div>
+    <div class="secb"><div class="sech"><h3>You</h3></div>${you}</div>
+    <div class="secb"><div class="sech"><h3>Paul's archive</h3></div>
+      <div class="kpis"><div><strong>${n}</strong><span class="bill">Watched</span></div><div><strong>${avg}</strong><span class="bill">Average rating</span></div><div><strong>${R.filter(f=>f.r===5).length}</strong><span class="bill">Perfect scores</span></div><div><strong>${fav?esc(fav[0]):'–'}</strong><span class="bill">Favorite section</span></div></div>
+      <div class="cols"><div><div class="bill lab">By section</div>${barRows(bySec,Math.max(...bySec.map(x=>x[1]),1))}</div>
+      <div><div class="bill lab">Ratings</div>${barRows(dist,Math.max(...dist.map(x=>x[1]),1))}</div>
+      <div><div class="bill lab">By decade</div>${barRows(decR,Math.max(...decR.map(x=>x[1]),1))}</div>
+      <div><div class="bill lab">Where the 4s and 5s stream</div>${barRows(svcR,Math.max(...svcR.map(x=>x[1]),1))}</div></div></div>
+    <div class="secb"><div class="sech"><h3>Friends</h3></div>${fids.length?barRows(fids.map(id=>[names[id]||'Someone',Object.keys(friends[id]).length,Object.keys(friends[id]).length+' rated'+(agree(id)!=null?' · '+agree(id)+'% agree':'')]).sort((a,b)=>b[1]-a[1]),Math.max(...fids.map(id=>Object.keys(friends[id]).length))):'<p class="empty">No friends have rated anything yet.</p>'}</div>
+  </section></div>`;
+}
+async function friendRate(t,n){
+  if(!db||!me) return;
+  const mine={...(friends[me]||{})}; if(n>0) mine[t]=n; else delete mine[t];
+  try{await db.doc('ratings/'+me).set({r:mine});friends={...friends,[me]:mine};S.msg='';softRender()}
+  catch(e){S.msg='!Your rating could not be saved. Ask Paul to add you to the page.';softRender()}
+}
+function softRender(){
+  if(S.editing!==null) return;
+  const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;
+  render(true);
+  if(id){const b=document.getElementById(id);if(b){b.focus();try{b.setSelectionRange(pos,pos)}catch(e){}}}
+}
+async function initPeople(){
+  try{
+    U=await claude.use('user');
+    if(U){S.owner=!!(await U.isOwner());me=await U.id();if(me){try{const p=await U.profiles([me]);myName=(p[me]&&p[me].name)||''}catch(e){}}}
+    softRender();
+    db=await claude.use('db');
+    if(!db||!me) return;
+    db.collection('ratings').onSnapshot(async snap=>{
+      const f={};snap.docs.forEach(d=>{const v=d.data();f[d.id]=(v&&v.r)||{}});friends=f;
+      const ids=Object.keys(f).filter(x=>!names[x]);
+      if(ids.length&&U){try{const ps=await U.profiles(ids);ids.forEach(x=>names[x]=(ps[x]&&ps[x].name)||'Someone')}catch(e){}}
+      softRender();
+    },()=>{});
+  }catch(e){}
+}
+
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+.nav{position:sticky;top:0;z-index:40;background:rgba(4,5,4,.94);border-bottom:1px solid #1d211b;backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;align-items:center;gap:14px;min-height:58px;max-width:1320px}
+.logo{font:400 21px/1 'Special Elite','Courier New',monospace;letter-spacing:.14em;color:#e8e6da;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--red)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:19px 9px 17px;font:500 12.5px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#9a9b90;text-decoration:none;border-bottom:2px solid transparent}
+.tabs a:hover{color:#e8e6da}
+.tabs a.on{color:#eceadf;border-bottom-color:var(--red)}
+.tabs a b{font-weight:400;color:#5d5f56;margin-left:6px;letter-spacing:.05em}
+.hero{position:relative;min-height:min(64vh,600px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:48px 16px 40px;overflow:hidden;border-bottom:1px solid var(--line)}
+.shaft{position:absolute;left:50%;top:-8%;width:min(460px,80vw);height:84%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(143,209,79,0),rgba(143,209,79,.15) 40%,rgba(143,209,79,.04));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(6px);animation:flick 7s infinite steps(1)}
+.pool{position:absolute;left:50%;top:72%;width:min(760px,120vw);height:170px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(143,209,79,.25),rgba(143,209,79,.06) 45%,transparent 70%)}
+.door{position:absolute;left:50%;top:14%;width:min(130px,28vw);height:52%;transform:translateX(-50%);background:linear-gradient(180deg,#0f1a0c,#1d3314 60%,#0b1209);box-shadow:0 0 60px 10px rgba(143,209,79,.16),inset 0 0 40px rgba(0,0,0,.8);border:1px solid #1f2b19;opacity:.85}
+.door::after{content:"";position:absolute;left:50%;bottom:12%;width:24%;height:46%;transform:translateX(-50%);background:#050705;border-radius:40% 40% 6% 6%/30% 30% 6% 6%}
+@keyframes flick{0%,100%{opacity:1}43%{opacity:.55}44%{opacity:1}71%{opacity:.8}72%{opacity:1}}
+.hero>*:not(.shaft):not(.pool):not(.door){position:relative}
+.hero h1{margin:0;font-size:clamp(46px,10vw,96px);line-height:.95;font-weight:400;color:#e8e6da}
+.hero h1 span{color:var(--red)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stat{padding:22px 10px;text-align:center;border-right:1px solid var(--line);text-decoration:none;color:inherit}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font:500 34px/1 Oswald,sans-serif;color:#eceadf}
+.stat:hover strong{color:var(--green)}
+.band{padding:46px 0}
+.band+.band{border-top:1px solid var(--line)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font:400 clamp(28px,4.4vw,40px)/1.1 'Special Elite','Courier New',monospace;letter-spacing:.06em;margin:4px 0 0;color:#e8e6da}
+.more{font:500 12px/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--green);text-decoration:none;padding:10px 0}
+.lede{color:var(--dim);margin:6px 0 0;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:#2a3026 transparent}
+.strip>.card{flex:0 0 250px;scroll-snap-align:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1px solid #2a3026;color:#b8b9ad;padding:8px 13px;min-height:40px;cursor:pointer;font:500 12px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.chip:hover{border-color:#4b5a3f}
+.chip.on{border-color:var(--green);color:#eaf6dc;background:rgba(143,209,79,.12)}
+.lab{margin:20px 0 9px}
+.go{background:var(--red);border:0;color:#fff;padding:14px 30px;min-height:48px;cursor:pointer;font:500 16px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center}
+.go:hover{background:#9e0d18}
+.ghost{background:none;border:1px solid #2a3026;padding:10px 16px;min-height:44px;cursor:pointer;font:500 12px/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b8b9ad;text-decoration:none;display:inline-flex;align-items:center}
+.ghost:hover{border-color:#4b5a3f}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 22px}
+.tools input,.tools select,.form input,.form select,.form textarea{background:#0b0d0a;border:1px solid #2a3026;padding:9px 12px;min-height:44px;font-size:16px}
+.tools input{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;background:radial-gradient(ellipse at 50% -10%,rgba(143,209,79,.12),transparent 55%),#080a07;border:1px solid #1d211b;padding:16px 16px 14px;min-height:250px}
+.card:hover{border-color:#33402b}
+.card .kind{font:500 10px/1 Oswald,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#6f7067}
+.card h4{margin:2px 0 0;font:400 21px/1.15 'Special Elite','Courier New',monospace;letter-spacing:.04em;color:#eceadf;padding-right:46px}
+.card .by{font-size:12px;color:var(--dim)}
+.card p{margin:4px 0 0;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .note{font-family:'Special Elite',monospace;color:var(--green);-webkit-line-clamp:2}
+.card .wh{margin-top:auto;padding-top:8px}
+.score{position:absolute;top:12px;right:12px;font:500 28px/1 Oswald,sans-serif;color:var(--red);text-align:right}
+.score small{display:block;font-size:9px;letter-spacing:.2em;color:#6f7067;margin-top:3px}
+.svc{display:inline-block;border:1px solid #33402b;color:#c9e6ad;padding:1px 6px;margin:2px 4px 2px 0;font:500 10.5px/1.5 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.jw{display:inline-block;font-size:11.5px;margin:3px 0 0;color:#7f9a64}
+.rate{display:inline-flex;gap:3px;vertical-align:middle}
+.rate i{width:9px;height:14px;background:#1d211b;display:block}
+.rate i.on{background:var(--red)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.acts button{background:none;border:0;color:var(--green);cursor:pointer;padding:6px 0;font-size:12.5px;text-decoration:underline}
+.mini{position:relative;margin-top:28px;border:1px solid #1f2b19;background:radial-gradient(ellipse at 50% 12%,rgba(143,209,79,.2),transparent 60%),#060806;padding:34px 22px 26px;text-align:center}
+.mini .tag{display:block;margin-bottom:14px}
+.mini h3{font:400 clamp(32px,7vw,58px)/1 'Special Elite','Courier New',monospace;letter-spacing:.08em;margin:0 0 8px;color:#eceadf}
+.mini .meta{color:var(--dim);font-size:13px}
+.mini p.b{max-width:48ch;margin:16px auto 10px}
+.mini .note{font-family:'Special Elite',monospace;color:var(--green)}
+.empty{color:var(--dim);margin-top:24px}
+.secb{margin-top:34px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #2a3026;padding-bottom:8px;margin-bottom:14px}
+.sech h3{margin:0;font:400 24px/1.2 'Special Elite','Courier New',monospace;letter-spacing:.08em;color:#e8e6da}
+footer{padding:44px 0 70px;text-align:center;border-top:1px solid var(--line)}
+footer .bill{max-width:720px;margin:0 auto 14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
+.form{background:#0a0c09;border:1px solid #2a3026;padding:22px;width:min(560px,100%)}
+.form h3{margin:0 0 14px;font:400 24px 'Special Elite',monospace}
+.form label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px}
+.form input,.form select,.form textarea{width:100%}
+.form textarea{min-height:70px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.msg{color:var(--green);font-size:13px;min-height:20px;margin-top:10px}
+.msg.bad{color:#ff6b6b}
+.card{cursor:pointer}
+.sheet{position:relative;background:radial-gradient(ellipse at 50% -10%,rgba(143,209,79,.16),transparent 55%),#080a07;border:1px solid #2a3026;padding:30px 26px 24px;width:min(640px,100%);margin-top:4vh}
+.sheet h3{margin:4px 0 12px;font:400 clamp(30px,6vw,46px)/1.05 'Special Elite','Courier New',monospace;letter-spacing:.05em;color:#eceadf;padding-right:40px}
+.sheet .b{font-size:15.5px;margin:12px 0 0}
+.sheet .note{font-family:'Special Elite',monospace;color:var(--green)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px}
+.facts b{display:block;font:500 10px/1.6 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6f7067}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;background:none;border:1px solid #2a3026;color:#e8e6da;font-size:26px;line-height:1;cursor:pointer}
+.x:hover{border-color:var(--red);color:#fff}
+.rater{margin-top:18px;padding-top:14px;border-top:1px solid #1d211b}
+.cov{margin:-16px -16px 6px;height:150px;overflow:hidden;border-bottom:1px solid #1d211b;background:#050605}
+.cov svg{display:block;width:100%;height:100%}
+.sheet .cov{margin:-30px -26px 18px;height:230px}
+.score{background:rgba(0,0,0,.72);padding:6px 8px 4px;z-index:1}
+.fr{font:500 11px/1.4 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d9b54f}
+.frl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}.frl b{color:var(--red);font-family:Oswald,sans-serif}
+.who{order:3;font:400 11px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6f7067;white-space:nowrap}
+.duel{border:1px solid #1f2b19;background:#060806;padding:22px;margin-bottom:34px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.vsx{font:400 26px 'Special Elite',monospace;color:var(--red)}
+.pickc{background:#080a07;border:1px solid #2a3026;padding:0;cursor:pointer;text-align:left;color:inherit}
+.pickc:hover{border-color:var(--green)}
+.pickc svg{display:block;width:100%;aspect-ratio:5/3;height:auto}
+.pickc span{display:block;padding:10px 12px;font:400 18px/1.2 'Special Elite',monospace}
+.tiers{display:grid;gap:8px}
+.tier{display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #1d211b;background:#070907}
+.tl{display:flex;align-items:center;justify-content:center;font:500 30px Oswald,sans-serif;color:#050505}
+.tS{background:#c1121f;color:#fff}.tA{background:#d19a4f}.tB{background:#8fd14f}.tC{background:#4fa3d1}.tD{background:#6f7067}
+.tt{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+.tile{background:#0c0f0b;border:1px solid #2a3026;color:#d9d8cc;padding:7px 10px;min-height:40px;cursor:pointer;font:400 13.5px 'Special Elite',monospace;text-align:left}
+.tile:hover{border-color:var(--green)}
+.tile b{font:500 11px Oswald,sans-serif;color:#7f9a64;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpis>div{border:1px solid #1d211b;background:#070907;padding:16px}
+.kpis strong{display:block;font:500 30px/1.1 Oswald,sans-serif;color:#eceadf}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 34px}
+.bars{display:grid;gap:7px}
+.br{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{height:12px;background:#111510}.bt i{display:block;height:100%;background:var(--red)}
+.bv{color:var(--dim);font-size:12px;white-space:nowrap}
+@media(max-width:700px){.who{order:0;margin-left:auto}.vs{grid-template-columns:minmax(0,1fr)}.vsx{text-align:center}.br{grid-template-columns:100px minmax(0,1fr) auto}.sheet .cov{height:180px}.cov{height:130px}
+.nav .wrap{flex-wrap:wrap;gap:0;padding-top:10px}.logo{font-size:18px}.tabs{flex-basis:100%}.tabs a{padding:12px 10px 12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--line)}.g2{grid-template-columns:minmax(0,1fr)}.hero{min-height:52vh}.strip>.card{flex-basis:78vw}}
+</style>`);
+
+const vis=()=>films.filter(f=>!f.h);
+const counts=()=>({seen:films.filter(f=>f.r>0).length,five:films.filter(f=>f.r===5).length,list:vis().filter(f=>f.r===0&&!f.x).length,nx:vis().filter(f=>f.x).length});
+function poolList(){
+  let p=vis().filter(f=>S.pool==='picks'?f.r>=4:S.pool==='unseen'?(f.r===0&&!f.x):S.pool==='new'?!!f.x:true);
+  if(S.mood!=='all') p=p.filter(f=>f.s===S.mood);
+  if(S.mine.length) p=p.filter(f=>f.w&&f.w.some(s=>S.mine.includes(s)));
+  return p;
+}
+function card(f){
+  const i=films.indexOf(f);
+  return `<article class="card" data-open="${i}" tabindex="0" role="button" aria-label="${esc(f.t)}: details">
+    <div class="cov">${cover(f)}</div>
+    <span class="kind">${esc(secName(f.s))}</span>
+    ${f.r?`<div class="score">${f.r}<small>/ 5</small></div>`:''}
+    <h4>${esc(f.t)}</h4>
+    <div class="by">${esc(f.y)} · ${esc(f.d)}</div>
+    ${f.b?'<p>'+esc(f.b)+'</p>':''}
+    ${f.n?'<p class="note">"'+esc(f.n)+'"</p>':''}
+    ${(()=>{const a=fAvg(f.t);return a?`<div class="fr">Friends ${a.avg} · ${a.n} ${a.n>1?'ratings':'rating'}</div>`:''})()}
+    <div class="wh">${where(f)}</div>
+    ${S.owner?`<div class="acts"><button type="button" data-rate="${i}">Rate</button>${f.x?`<button type="button" data-keep="${i}">Add to my list</button>`:''}${S.edit?`<button type="button" data-e="${i}">Edit</button>`:''}</div>`:''}
+  </article>`;
+}
+const chipRow=(id,items,cur,attr)=>`<div class="chips" id="${id}">${items.map(([k,l])=>`<button type="button" class="chip${(Array.isArray(cur)?cur.includes(k):cur===k)?' on':''}" data-${attr}="${esc(k)}" aria-pressed="${Array.isArray(cur)?cur.includes(k):cur===k}">${esc(l)}</button>`).join('')}</div>`;
+const secItems=[['all','All']].concat(SEC.map(s=>[s[0],s[1]]));
+
+function viewHome(c){
+  const top=films.filter(f=>f.r===5).slice().sort(()=>Math.random()-.5).slice(0,10);
+  const fresh=vis().filter(f=>f.x).slice(-12).reverse();
+  const mylist=vis().filter(f=>f.r===0&&!f.x).slice(-10).reverse();
+  return `<header class="hero">
+    <div class="shaft" aria-hidden="true"></div><div class="door" aria-hidden="true"></div><div class="pool" aria-hidden="true"></div>
+    <div class="tag">Watched. Rated. Rewound.</div>
+    <h1 class="word">THE BASE<span>M</span>ENT</h1>
+    <div class="tag">Horror movies, rated by Paul</div>
+    <div class="ctas"><a class="go" href="#shuffle">Shuffle a tape</a><a class="ghost" href="#discover">Browse the pile</a></div>
+  </header>
+  <div class="stats">
+    <a class="stat" href="#archive"><strong>${c.seen}</strong><span class="bill">Watched</span></a>
+    <a class="stat" href="#archive"><strong>${c.five}</strong><span class="bill">Perfect scores</span></a>
+    <a class="stat" href="#list"><strong>${c.list}</strong><span class="bill">On my list</span></a>
+    <a class="stat" href="#discover"><strong>${c.nx}</strong><span class="bill">In the pile</span></a>
+  </div>
+  <div class="wrap">
+    <section class="band"><div class="head"><div><div class="tag">Perfect scores</div><h2>The best of the basement</h2></div><a class="more" href="#archive">See all</a></div>
+      <div class="strip">${top.map(card).join('')}</div></section>
+    <section class="band"><div class="head"><div><div class="tag">Next up</div><h2>On my list</h2></div><a class="more" href="#list">See all</a></div>
+      <div class="strip">${mylist.map(card).join('')||'<p class="empty">Nothing on the list right now. Add some from Discover.</p>'}</div></section>
+    <section class="band"><div class="head"><div><div class="tag">Just added</div><h2>Fresh in the pile</h2></div><a class="more" href="#discover">See all</a></div>
+      <div class="strip">${fresh.map(card).join('')}</div></section>
+  </div>`;
+}
+function viewShuffle(){
+  return `<div class="wrap"><section class="band">
+    <div class="tag">Can't decide</div><h2 class="word" style="font:400 clamp(30px,5vw,44px)/1.1 'Special Elite',monospace;letter-spacing:.06em;margin:4px 0">Pick a tape</h2>
+    <p class="lede">Choose your services and what you're in the mood for, then shuffle.</p>
+    <div class="lab bill">Your services</div>${chipRow('svcs',SVCS.map(s=>[s,s]),S.mine,'s')}
+    <div class="lab bill">From</div>${chipRow('pools',[['picks','My picks (4 and up)'],['unseen','My list'],['new','Something new'],['all','Anything']],S.pool,'p')}
+    <div class="lab bill">In the mood for</div>${chipRow('moods',[['all','Anything']].concat(SEC.map(s=>[s[0],s[1]])),S.mood,'m')}
+    <div class="row" style="margin-top:24px"><button type="button" class="go" id="go">Shuffle</button><span class="bill" id="poolN">${poolList().length} tapes in the pile</span></div>
+    <div id="pick">${pickHTML()}</div>
+  </section></div>`;
+}
+function pickHTML(){
+  const f=S.pick; if(!f) return '';
+  if(f==='none') return '<p class="empty">Nothing matches. Add a service or loosen the mood.</p>';
+  const i=films.indexOf(f);
+  return `<div class="mini" aria-live="polite">
+    <span class="tag">${f.r?(f.r===5?'A perfect score':'Rated '+f.r+' out of 5'):f.x?'Something new':'On my list'}</span>
+    <h3>${esc(f.t.toUpperCase())}</h3>
+    <div class="meta">${esc(f.y)} · ${esc(f.d)} · ${esc(secName(f.s))}</div>
+    ${f.r?'<div style="margin-top:10px">'+bar(f.r)+'</div>':''}
+    ${f.b?'<p class="b">'+esc(f.b)+'</p>':''}
+    ${f.n?'<p class="note">"'+esc(f.n)+'"</p>':''}
+    <div style="margin-top:14px">${where(f)}</div>
+    <div class="row" style="justify-content:center;margin-top:20px"><button type="button" class="ghost" id="again">Another one</button><button type="button" class="ghost" data-open="${i}">More info</button>${S.owner&&f.x?`<button type="button" class="ghost" data-keep="${i}">Add to my list</button>`:''}</div>
+  </div>`;
+}
+function viewArchive(){
+  return `<div class="wrap"><section class="band">
+    <div class="head"><div><div class="tag">The tapes</div><h2>The archive</h2><p class="lede">Everything I've watched, rated out of five. The green lines are my own take.</p></div></div>
+    ${chipRow('secs',secItems,S.sec,'k')}
+    <div class="tools"><input type="text" id="q" placeholder="Search titles or directors" value="${esc(S.q)}" aria-label="Search">
+      <select id="sort" aria-label="Sort"><option value="rating">Highest rated</option><option value="year">Newest</option><option value="old">Oldest</option><option value="title">A to Z</option></select>
+      ${S.edit?'<button type="button" class="ghost" id="add">Add a movie</button>':''}</div>
+    <div id="alist">${archiveHTML()}</div>
+  </section></div>`;
+}
+function archiveHTML(){
+  const q=S.q.trim().toLowerCase();
+  const list=films.filter(f=>f.r>0&&(S.sec==='all'||f.s===S.sec)&&(!q||(f.t+' '+f.d).toLowerCase().includes(q)));
+  const by={rating:(a,b)=>b.r-a.r||a.y-b.y,year:(a,b)=>b.y-a.y,old:(a,b)=>a.y-b.y,title:(a,b)=>a.t.localeCompare(b.t)}[S.sort];
+  if(!list.length) return '<p class="empty">No tapes match that.</p>';
+  return SEC.filter(s=>list.some(f=>f.s===s[0])).map(([k,l,tg])=>`<div class="secb"><div class="sech"><h3>${esc(l)}</h3><span class="tag" style="letter-spacing:.3em">${esc(tg)}</span></div><div class="grid">${list.filter(f=>f.s===k).sort(by).map(card).join('')}</div></div>`).join('');
+}
+function viewList(){
+  const L=vis().filter(f=>f.r===0&&!f.x&&(S.lsec==='all'||f.s===S.lsec)).sort((a,b)=>a.t.localeCompare(b.t));
+  return `<div class="wrap"><section class="band">
+    <div class="head"><div><div class="tag">Still on the shelf</div><h2>My list</h2><p class="lede">Movies I want to watch. Add more from Discover or the shuffle.</p></div></div>
+    ${chipRow('lsecs',secItems,S.lsec,'k')}
+    <div class="grid" style="margin-top:22px">${L.map(card).join('')||'<p class="empty">Nothing here yet.</p>'}</div>
+  </section></div>`;
+}
+function discoverList(){
+  const q=S.dq.trim().toLowerCase();
+  return vis().filter(f=>f.x&&(S.dsec==='all'||f.s===S.dsec)&&(!S.dsvc.length||(f.w&&f.w.some(s=>S.dsvc.includes(s))))&&(!q||(f.t+' '+f.d).toLowerCase().includes(q))).sort((a,b)=>a.t.localeCompare(b.t));
+}
+function viewDiscover(){
+  const L=discoverList();
+  return `<div class="wrap"><section class="band">
+    <div class="head"><div><div class="tag">The pile</div><h2>Discover</h2><p class="lede">Horror I haven't rated yet, sorted by where it streams. Tap a service to see only what's on it.</p></div></div>
+    ${chipRow('dsvcs',SVCS.map(s=>[s,s]),S.dsvc,'s')}
+    <div style="margin-top:10px">${chipRow('dsecs',secItems,S.dsec,'k')}</div>
+    <div class="tools"><input type="text" id="dq" placeholder="Search the pile" value="${esc(S.dq)}" aria-label="Search the pile"><span class="bill" id="dn">${L.length} movies</span></div>
+    <div class="grid" id="dgrid">${L.slice(0,S.dn).map(card).join('')||'<p class="empty">Nothing in the pile matches.</p>'}</div>
+    ${L.length>S.dn?'<div class="row" style="justify-content:center;margin-top:22px"><button type="button" class="ghost" id="dmore">Show more</button></div>':''}
+  </section></div>`;
+}
+function formHTML(){
+  const f=S.editing==='new'?{t:'',y:'',d:'',s:'slasher',r:0,b:'',n:'',w:[]}:films[S.editing];
+  return `<div class="modal" role="dialog" aria-modal="true" aria-label="Edit movie"><form class="form" id="form">
+    <h3>${S.editing==='new'?'Add a movie':'Edit '+esc(f.t)}</h3>
+    <label for="ft">Title</label><input id="ft" value="${esc(f.t)}">
+    <div class="g2"><div><label for="fy">Year</label><input id="fy" inputmode="numeric" value="${esc(f.y)}"></div>
+    <div><label for="fr">Rating</label><select id="fr">${[0,1,2,3,4,5].map(n=>`<option value="${n}"${f.r===n?' selected':''}>${n?n+' out of 5':'Not watched yet'}</option>`).join('')}</select></div></div>
+    <label for="fd">Director</label><input id="fd" value="${esc(f.d)}">
+    <label for="fs">Section</label><select id="fs">${SEC.map(s=>`<option value="${s[0]}"${f.s===s[0]?' selected':''}>${esc(s[1])}</option>`).join('')}</select>
+    <label for="fb">What it's about</label><textarea id="fb">${esc(f.b||'')}</textarea>
+    <label for="fn">My take (optional)</label><input id="fn" value="${esc(f.n||'')}">
+    <label for="fw">Streaming on (comma separated, blank if unknown)</label><input id="fw" value="${esc((f.w||[]).join(', '))}">
+    <div class="row" style="margin-top:18px;justify-content:space-between">
+      <div class="row"><button class="go" type="submit" style="padding:12px 22px">Save</button><button class="ghost" type="button" id="cancel">Cancel</button></div>
+      ${S.editing==='new'?'':`<button class="ghost" type="button" id="del" style="border-color:#5a1a1a;color:#ff8a8a">Delete</button>`}
+    </div><div class="msg" id="fmsg"></div></form></div>`;
+}
+function infoHTML(){
+  const i=S.open,f=films[i]; if(!f) return '';
+  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(f.t+' '+f.y+' trailer');
+  const status=f.r?(f.r===5?'A perfect score':'Rated '+f.r+' out of 5'):f.x?'In the pile':'On my list';
+  return `<div class="modal" id="info" role="dialog" aria-modal="true" aria-label="${esc(f.t)}"><div class="sheet">
+    <button type="button" class="x" data-close aria-label="Close">×</button>
+    <div class="cov">${cover(f,1)}</div>
+    <div class="tag">${esc(status)}</div>
+    <h3>${esc(f.t)}</h3>
+    <div class="facts"><span><b>Year</b>${esc(f.y)}</span><span><b>Directed by</b>${esc(f.d)}</span><span><b>Section</b>${esc(secName(f.s))}</span></div>
+    ${f.r?'<div style="margin:6px 0 4px">'+bar(f.r)+'</div>':''}
+    ${f.b?'<p class="b">'+esc(f.b)+'</p>':'<p class="b dim">No description yet.</p>'}
+    ${f.n?'<p class="note">"'+esc(f.n)+'"</p>':''}
+    ${(()=>{const L=Object.keys(friends).filter(id=>friends[id][f.t]>0);return L.length?`<div class="bill" style="margin:16px 0 6px">Friends' ratings</div><div class="frl">${L.map(id=>`<span><b>${friends[id][f.t]}</b> ${esc(names[id]||'Someone')}${id===me?' (you)':''}</span>`).join('')}</div>`:''})()}
+    ${!S.owner&&db&&me?`<div class="rater"><div class="bill" style="margin-bottom:8px">Your rating</div><div class="row">${[1,2,3,4,5].map(n=>`<button type="button" class="chip${friends[me]&&friends[me][f.t]===n?' on':''}" data-fr="${n}" data-i="${i}">${n}</button>`).join('')}${friends[me]&&friends[me][f.t]?`<button type="button" class="chip" data-fr="0" data-i="${i}">Clear</button>`:''}</div></div>`:''}
+    <div class="bill" style="margin:16px 0 6px">Where to watch</div>
+    <div>${where(f)}</div>
+    <div class="row" style="margin-top:18px"><a class="ghost" href="${yt}" target="_blank" rel="noopener">Find the trailer</a>
+      ${S.owner?`<button type="button" class="ghost" data-rate="${i}">Rate</button>${f.x?`<button type="button" class="ghost" data-keep="${i}">Add to my list</button>`:''}${f.r?'':`<button type="button" class="ghost" data-nope="${i}">Not interested</button>`}<button type="button" class="ghost" data-e="${i}">Edit</button>`:''}</div>
+    ${S.owner&&S.rating?`<div class="rater"><div class="bill" style="margin-bottom:8px">Your rating</div><div class="row">${[1,2,3,4,5].map(n=>`<button type="button" class="chip${f.r===n?' on':''}" data-rn="${n}" data-i="${i}">${n}</button>`).join('')}<button type="button" class="chip" data-rn="0" data-i="${i}">Haven't seen it</button></div></div>`:''}
+    ${S.msg?`<div class="msg${S.msg.startsWith('!')?' bad':''}">${esc(S.msg.replace(/^!/,''))}</div>`:''}
+  </div></div>`;
+}
+function render(keepScroll){
+  const c=counts();
+  const v={home:viewHome,shuffle:viewShuffle,archive:viewArchive,rank:viewRank,list:viewList,discover:viewDiscover,stats:viewStats}[S.tab](c);
+  document.getElementById('root').innerHTML=`
+  <nav class="nav" aria-label="Sections"><div class="wrap">
+    <a class="logo word" href="#home">THE BASE<span>M</span>ENT</a>
+    <span class="who">${S.owner?'Signed in as '+esc(myName||'Paul'):me&&db?'Signed in as '+esc(myName||'a friend'):'Guest'}</span>
+    <div class="tabs">${TABS.map(([k,l])=>`<a href="#${k}" class="${S.tab===k?'on':''}"${S.tab===k?' aria-current="page"':''}>${l}${k==='archive'?'<b>'+c.seen+'</b>':k==='list'?'<b>'+c.list+'</b>':k==='discover'?'<b>'+c.nx+'</b>':''}</a>`).join('')}</div>
+  </div></nav>
+  <main>${v}</main>
+  <footer><div class="wrap">
+    <div class="bill">The Basement · ratings by Paul DePola · US streaming checked ${esc(DATA.checked||'')} · services change often, so check JustWatch before you press play</div>
+    ${window.__STATIC?`<p class="bill" style="margin:0 auto 14px">Read-only copy · <a href="${window.__STATIC}" target="_blank" rel="noopener" style="color:var(--green)">Rate movies and sign in on the full Basement</a></p>`:''}
+    ${S.owner?`<button type="button" class="ghost" id="editBtn">${S.edit?'Done editing':'Edit the archive'}</button>`:''}
+    <div class="msg${S.msg.startsWith('!')?' bad':''}">${esc(S.msg.replace(/^!/,''))}</div>
+  </div></footer>
+  ${S.editing!==null?formHTML():S.open!==null?infoHTML():''}`;
+  const so=document.getElementById('sort'); if(so) so.value=S.sort;
+  if(!keepScroll) window.scrollTo(0,0);
+  bind();
+}
+function toggleChips(id,attr,val,multi){document.querySelectorAll('#'+id+' .chip').forEach(x=>{const on=multi?val.includes(x.dataset[attr]):x.dataset[attr]===val;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+function shuffle(){
+  const p=poolList();
+  if(!p.length){S.pick='none'}else{let n;do{n=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&n===S.pick);S.pick=n}
+  document.getElementById('pick').innerHTML=pickHTML();
+  const a=document.getElementById('again'); if(a) a.onclick=shuffle;
+}
+const on=(id,ev,fn)=>{const el=document.getElementById(id);if(el)el[ev]=fn};
+function bind(){
+  on('svcs','onclick',e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;S.mine=S.mine.includes(s)?S.mine.filter(x=>x!==s):[...S.mine,s];store.set('mine',S.mine);toggleChips('svcs','s',S.mine,1);document.getElementById('poolN').textContent=poolList().length+' tapes in the pile'});
+  on('pools','onclick',e=>{const b=e.target.closest('.chip');if(!b)return;S.pool=b.dataset.p;store.set('pool',S.pool);toggleChips('pools','p',S.pool);document.getElementById('poolN').textContent=poolList().length+' tapes in the pile'});
+  on('moods','onclick',e=>{const b=e.target.closest('.chip');if(!b)return;S.mood=b.dataset.m;store.set('mood',S.mood);toggleChips('moods','m',S.mood);document.getElementById('poolN').textContent=poolList().length+' tapes in the pile'});
+  on('go','onclick',shuffle); on('again','onclick',shuffle);
+  on('secs','onclick',e=>{const b=e.target.closest('.chip');if(!b)return;S.sec=b.dataset.k;toggleChips('secs','k',S.sec);document.getElementById('alist').innerHTML=archiveHTML()});
+  on('q','oninput',e=>{S.q=e.target.value;document.getElementById('alist').innerHTML=archiveHTML()});
+  on('sort','onchange',e=>{S.sort=e.target.value;document.getElementById('alist').innerHTML=archiveHTML()});
+  on('lsecs','onclick',e=>{const b=e.target.closest('.chip');if(!b)return;S.lsec=b.dataset.k;render(true)});
+  on('dsvcs','onclick',e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;S.dsvc=S.dsvc.includes(s)?S.dsvc.filter(x=>x!==s):[...S.dsvc,s];store.set('dsvc',S.dsvc);S.dn=48;render(true)});
+  on('dsecs','onclick',e=>{const b=e.target.closest('.chip');if(!b)return;S.dsec=b.dataset.k;S.dn=48;render(true)});
+  on('dq','oninput',e=>{S.dq=e.target.value;S.dn=48;const L=discoverList();document.getElementById('dgrid').innerHTML=L.slice(0,S.dn).map(card).join('')||'<p class="empty">Nothing in the pile matches.</p>';document.getElementById('dn').textContent=L.length+' movies'});
+  on('dmore','onclick',()=>{S.dn+=48;render(true)});
+  on('editBtn','onclick',()=>{if(!S.owner)return;S.edit=!S.edit;S.msg='';render(true)});
+  on('add','onclick',()=>{S.editing='new';S.delArm=false;render(true)});
+  document.getElementById('root').onclick=e=>{
+    const t=e.target;
+    if(t.closest('[data-close]')||t.classList.contains('modal')&&t.id==='info'){S.open=null;S.rating=false;render(true);return}
+    const fr=t.closest('[data-fr]'); if(fr){friendRate(films[+fr.dataset.i].t,+fr.dataset.fr);return}
+    const wn=t.closest('[data-win]'); if(wn&&S.owner&&S.duel){const W=films[S.duel[+wn.dataset.win]],L=films[S.duel[1-+wn.dataset.win]];const ea=elo(W),eb=elo(L),ex=1/(1+Math.pow(10,(eb-ea)/400));const nw={...W,e:Math.round(ea+32*(1-ex))},nl={...L,e:Math.round(eb-32*(1-ex))};films=films.map(x=>x===W?nw:x===L?nl:x);pend++;S.duel=newDuel();render(true);return}
+    if(t.closest('[data-skip]')){S.duel=newDuel();render(true);return}
+    if(t.closest('[data-saverank]')&&S.owner){pend=0;save();return}
+    const rn=t.closest('[data-rn]'); if(rn&&S.owner){const i=+rn.dataset.i,n=+rn.dataset.rn;const g={...films[i],r:n};if(n>0){delete g.x}else{delete g.x}delete g.h;films=films.map((x,j)=>j===i?g:x);S.open=i;S.rating=false;save();return}
+    const ra=t.closest('[data-rate]'); if(ra&&S.owner){S.open=+ra.dataset.rate;S.rating=true;render(true);return}
+    const ed=t.closest('[data-e]'); if(ed&&S.owner){S.editing=+ed.dataset.e;S.open=null;S.delArm=false;render(true);return}
+    const nope=t.closest('[data-nope]'); if(nope&&S.owner){const i=+nope.dataset.nope;const g={...films[i],h:1};films=films.map((x,j)=>j===i?g:x);S.open=null;save();return}
+    const k=t.closest('[data-keep]'); if(k&&S.owner){const i=+k.dataset.keep; const g={...films[i]}; delete g.x; delete g.h; films=films.map((x,j)=>j===i?g:x); if(S.pick&&S.pick.t===g.t) S.pick=g; save();return}
+    if(t.closest('a,button,input,select,textarea,label'))return;
+    const o=t.closest('[data-open]'); if(o){S.open=+o.dataset.open;S.rating=false;render(true);setTimeout(()=>{const x=document.querySelector('#info [data-close]');if(x)x.focus()},0)}
+  };
+  document.onkeydown=e=>{if(e.key==='Escape'&&S.open!==null){S.open=null;S.rating=false;render(true)}else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card[data-open]')){e.preventDefault();e.target.click()}};
+  const form=document.getElementById('form'); if(!form) return;
+  on('cancel','onclick',()=>{S.editing=null;render(true)});
+  on('del','onclick',()=>{const d=document.getElementById('del');if(!S.delArm){S.delArm=true;d.textContent='Click again to delete';return}films=films.filter((_,i)=>i!==S.editing);S.editing=null;save()});
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const t=document.getElementById('ft').value.trim();
+    if(!t){document.getElementById('fmsg').textContent='Enter a title first.';return}
+    const wRaw=document.getElementById('fw').value.trim();
+    const f={t,y:parseInt(document.getElementById('fy').value,10)||'',d:document.getElementById('fd').value.trim(),s:document.getElementById('fs').value,r:+document.getElementById('fr').value,
+      b:document.getElementById('fb').value.trim(),n:document.getElementById('fn').value.trim(),w:wRaw?wRaw.split(',').map(x=>x.trim()).filter(Boolean):null};
+    if(!f.n) delete f.n; if(!f.b) delete f.b;
+    if(S.editing==='new') films=[...films,f]; else films=films.map((x,i)=>i===S.editing?f:x);
+    S.editing=null; save();
+  };
+}
+async function save(){
+  if(!artifact||!S.owner){S.msg='!Only the owner can change the archive.';render(true);return}
+  S.msg='Saving…';render(true);
+  const data=JSON.stringify({films,checked:DATA.checked}).replace(/</g,'\\u003c');
+  const head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Basement</title><link rel="artifact-thumbnail" href="thumb.jpg"><meta name="claude:search" content="'+META.replace(/"/g,'&quot;')+'"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:wght@500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">';
+  const html='<!DOCTYPE html>\n<html lang="en">\n<head>\n'+head+'\n<style id="css">'+CSS+'</style>\n</head>\n<body>\n'+DEFS+'<div id="root"></div>\n<script type="application/json" id="data">'+data+'<\/script>\n<script id="app">'+APP+'<\/script>\n</body>\n</html>';
+  try{await artifact.publish(html)}
+  catch(err){const c=String(err&&(err.code||err.message)||err);S.msg=/conflict/i.test(c)?'!Someone else saved first. The page reloaded with their version.':/not_writer|not_granted/i.test(c)?'!Only the owner can edit this archive.':'!Could not save. Try again.';render(true)}
+}
+function route(){const h=location.hash.slice(1);S.tab=TABS.some(t=>t[0]===h)?h:'home';render()}
+window.addEventListener('hashchange',route);
+route();
+if(window.claude&&claude.use){claude.use('artifact').then(a=>{artifact=a}).catch(()=>{});initPeople()}
+}
+</script>
+</body>
+</html>
