@@ -150,9 +150,9 @@ function viewStats(){
   if(S.owner) you=`<p class="lede">Signed in as ${esc(myName||'Paul')}. This is your archive.</p>`;
   else if(me&&db) { const cnt=mine?Object.keys(mine).length:0; const ag=mine?agree(me):null;
     const sh=mine?R.filter(f=>mine[f.t]>0).map(f=>[f,Math.abs(f.r-mine[f.t])]).sort((a,b)=>b[1]-a[1]):[];
-    you=`<p class="lede">Signed in as ${esc(myName||'you')}. Open any movie to rate it.${SB?' <button type="button" class="ghost" data-sbout style="padding:6px 12px;margin-left:8px">Sign out</button>':''}</p><div class="kpis"><div><strong>${cnt}</strong><span class="bill">You've rated</span></div><div><strong>${mine&&cnt?(Object.values(mine).reduce((a,b)=>a+b,0)/cnt).toFixed(1):'–'}</strong><span class="bill">Your average</span></div><div><strong>${ag==null?'–':ag+'%'}</strong><span class="bill">Agree with Paul</span></div></div>${sh.length&&sh[0][1]>=2?`<p class="lede">Biggest argument: <b>${esc(sh[0][0].t)}</b>. Paul gave it ${sh[0][0].r}, you gave it ${mine[sh[0][0].t]}.</p>`:''}`; }
+    you=`<p class="lede">Signed in as ${esc(myName||'you')}. Open any movie to rate it.${SB?' <button type="button" class="ghost" data-sbout style="padding:6px 12px;margin-left:8px">Not you?</button>':''}</p><div class="kpis"><div><strong>${cnt}</strong><span class="bill">You've rated</span></div><div><strong>${mine&&cnt?(Object.values(mine).reduce((a,b)=>a+b,0)/cnt).toFixed(1):'–'}</strong><span class="bill">Your average</span></div><div><strong>${ag==null?'–':ag+'%'}</strong><span class="bill">Agree with Paul</span></div></div>${sh.length&&sh[0][1]>=2?`<p class="lede">Biggest argument: <b>${esc(sh[0][0].t)}</b>. Paul gave it ${sh[0][0].r}, you gave it ${mine[sh[0][0].t]}.</p>`:''}`; }
   else if(SB) you=sbForm();
-  else you=window.__STATIC?`<p class="lede">This is the read-only copy. To rate movies and get your own stats, <a href="${window.__STATIC}" target="_blank" rel="noopener">open the full Basement on Claude</a>. No password needed, just a free Claude account.</p>`:`<p class="lede">Friends rate movies on the website: <a href="${SITE}#stats" target="_blank" rel="noopener">${SITE.replace('https://','')}</a>. Sign in there on the Stats tab.</p>`;
+  else you=window.__STATIC?`<p class="lede">This is the read-only copy. To rate movies and get your own stats, <a href="${window.__STATIC}" target="_blank" rel="noopener">open the full Basement on Claude</a>. No password needed, just a free Claude account.</p>`:`<p class="lede">Friends rate movies on the website: <a href="${SITE}#stats" target="_blank" rel="noopener">${SITE.replace('https://','')}</a>. Type your name there on the Stats tab.</p>`;
   return `<div class="wrap"><section class="band">
     <div class="head"><div><div class="tag">The numbers</div><h2>Stats</h2></div></div>
     <div class="secb"><div class="sech"><h3>You</h3></div>${you}</div>
@@ -168,7 +168,7 @@ function viewStats(){
 async function friendRate(t,n){
   if(SB){ if(!acct) return; const prev=friends[me]||{},mine={...prev}; if(n>0) mine[t]=n; else delete mine[t];
     friends={...friends,[me]:mine};names[me]=myName;S.msg='';softRender();
-    try{const r=await sbRpc('basement_rate',{p_token:acct.token,p_title:t,p_score:n});if(r&&r.error)throw new Error(r.error)}
+    try{const r=await sbRpc('basement_rate',{p_name:acct.name,p_title:t,p_score:n});if(r&&r.error)throw new Error(r.error)}
     catch(e){friends={...friends,[me]:prev};S.msg='!'+(e.message||'Your rating could not be saved.');softRender()}
     return; }
   if(!db||!me) return;
@@ -183,29 +183,22 @@ function softRender(){
   if(id){const b=document.getElementById(id);if(b){b.focus();try{b.setSelectionRange(pos,pos)}catch(e){}}}
 }
 const SITE='https://pauldepola23.github.io/Basement/';
-const SB=window.__SB||null,AK='chessbot.account.v1';
-let acct=null;try{const a=JSON.parse(localStorage.getItem(AK)||'null');if(a&&typeof a.name==='string'&&typeof a.token==='string')acct=a}catch(e){}
+const SB=window.__SB||null,AK='basement.name';
+let acct=null;try{const a=localStorage.getItem(AK);if(a&&a.trim())acct={name:a.trim()}}catch(e){}
 async function sbRpc(n,args){const r=await fetch(SB.url+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(args||{}),cache:'no-store'});const t=await r.text();if(!r.ok){let m='The server said no ('+r.status+').';try{m=JSON.parse(t).message||m}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
-async function sbLoad(){try{const rows=await sbRpc('basement_all_ratings');const f={};(rows||[]).forEach(x=>{(f[x.name_key]=f[x.name_key]||{})[x.title]=x.score;names[x.name_key]=x.name});friends=f;softRender()}catch(e){}}
-function sbSet(a){acct=a;try{a?localStorage.setItem(AK,JSON.stringify(a)):localStorage.removeItem(AK)}catch(e){}if(a){me=a.name.trim().toLowerCase();myName=a.name;db=true}else{me=null;myName='';db=null}}
-async function sbInit(){
-  if(acct){try{const n=await sbRpc('session_name',{p_token:acct.token});if(n)sbSet({name:n,token:acct.token});else sbSet(null)}catch(e){sbSet(acct)}}
-  await sbLoad();setInterval(()=>{if(!document.hidden)sbLoad()},60000);
+async function sbLoad(){try{const rows=await sbRpc('basement_all_ratings');const f={};(rows||[]).forEach(x=>{(f[x.name_key]=f[x.name_key]||{})[x.title]=x.score;names[x.name_key]=x.name});friends=f;if(acct&&names[me])myName=acct.name=names[me];softRender()}catch(e){}}
+function sbSet(a){acct=a;try{a?localStorage.setItem(AK,a.name):localStorage.removeItem(AK)}catch(e){}if(a){me=a.name.toLowerCase();myName=a.name;db=true}else{me=null;myName='';db=null}}
+async function sbInit(){if(acct)sbSet(acct);await sbLoad();setInterval(()=>{if(!document.hidden)sbLoad()},60000)}
+function sbAuth(){
+  const n=(S.sbn||'').trim().replace(/\s+/g,' ');
+  if(!n){S.sbmsg='!Type your name.';softRender();return}
+  if(n.length>24){S.sbmsg='!Keep it to 24 characters.';softRender();return}
+  const k=n.toLowerCase();sbSet({name:names[k]||n});S.sbmsg='';softRender();
 }
-async function sbAuth(kind){
-  const n=(S.sbn||'').trim(),pw=S.sbp||'';
-  if(!n||!pw){S.sbmsg='!Type your name and password.';softRender();return}
-  S.sbmsg='One second…';softRender();
-  try{const r=await sbRpc(kind==='up'?'claim_name':'sign_in',{p_name:n,p_password:pw});
-    if(r&&r.error){S.sbmsg='!'+r.error;softRender();return}
-    sbSet({name:r.name,token:r.token});S.sbp='';S.sbmsg='';await sbLoad();softRender()}
-  catch(e){S.sbmsg='!'+e.message;softRender()}
-}
-async function sbOut(){try{if(acct)await sbRpc('sign_out',{p_token:acct.token})}catch(e){}sbSet(null);softRender()}
+function sbOut(){sbSet(null);softRender()}
 function sbForm(){
-  return `<form id="sbf" class="sbf" autocomplete="on"><p class="lede">Sign in to rate movies and see how you stack up against Paul. It's the same name and password as Paul's Chess, so if you have one there, use it. New here? Pick a name and a password and press Make an account.</p>
-    <div class="row"><input id="sbn" name="username" autocomplete="username" placeholder="Name" maxlength="24" value="${esc(S.sbn||'')}"><input id="sbp" name="password" type="password" autocomplete="current-password" placeholder="Password" value="${esc(S.sbp||'')}"></div>
-    <div class="row" style="margin-top:10px"><button type="submit" class="go" style="padding:11px 20px">Sign in</button><button type="button" class="ghost" data-sbup>Make an account</button></div>
+  return `<form id="sbf" class="sbf" autocomplete="on"><p class="lede">Type your name to rate movies and see how you stack up against Paul. No password, it's the honor system. Use the same name every time and your ratings follow you.</p>
+    <div class="row"><input id="sbn" name="nickname" autocomplete="nickname" placeholder="Your name" maxlength="24" value="${esc(S.sbn||'')}"><button type="submit" class="go" style="padding:11px 20px">Go</button></div>
     ${S.sbmsg?`<div class="msg${S.sbmsg.startsWith('!')?' bad':''}">${esc(S.sbmsg.replace(/^!/,''))}</div>`:''}</form>`;
 }
 async function initPeople(){
@@ -507,7 +500,7 @@ function infoHTML(){
     ${f.b?'<p class="b">'+esc(f.b)+'</p>':'<p class="b dim">No description yet.</p>'}
     ${f.n?'<p class="note">"'+esc(f.n)+'"</p>':''}
     ${(()=>{const L=Object.keys(friends).filter(id=>friends[id][f.t]>0);return L.length?`<div class="bill" style="margin:16px 0 6px">Friends' ratings</div><div class="frl">${L.map(id=>`<span><b>${friends[id][f.t]}</b> ${esc(names[id]||'Someone')}${id===me?' (you)':''}</span>`).join('')}</div>`:''})()}
-    ${SB&&!acct?`<div class="rater"><a href="#stats" data-gostats class="ghost" style="display:inline-block">Sign in to rate this</a></div>`:''}
+    ${SB&&!acct?`<div class="rater"><a href="#stats" data-gostats class="ghost" style="display:inline-block">Type your name to rate this</a></div>`:''}
     ${!S.owner&&db&&me?`<div class="rater"><div class="bill" style="margin-bottom:8px">Your rating</div><div class="row">${[1,2,3,4,5].map(n=>`<button type="button" class="chip${friends[me]&&friends[me][f.t]===n?' on':''}" data-fr="${n}" data-i="${i}">${n}</button>`).join('')}${friends[me]&&friends[me][f.t]?`<button type="button" class="chip" data-fr="0" data-i="${i}">Clear</button>`:''}</div></div>`:''}
     <div class="bill" style="margin:16px 0 6px">Where to watch</div>
     <div>${where(f)}</div>
@@ -529,7 +522,7 @@ function render(keepScroll){
   <main>${v}</main>
   <footer><div class="wrap">
     <div class="bill">The Basement · ratings by Paul DePola · US streaming checked ${esc(DATA.checked||'')} · services change often, so check JustWatch before you press play</div>
-    ${SB?(acct?'':`<p class="bill" style="margin:0 auto 14px">Friends: <a href="#stats" style="color:var(--green)">sign in on the Stats tab</a> to rate movies</p>`):''}
+    ${SB?(acct?'':`<p class="bill" style="margin:0 auto 14px">Friends: <a href="#stats" style="color:var(--green)">type your name on the Stats tab</a> to rate movies</p>`):''}
     ${S.owner?`<button type="button" class="ghost" id="editBtn">${S.edit?'Done editing':'Edit the archive'}</button>`:''}
     <div class="msg${S.msg.startsWith('!')?' bad':''}">${esc(S.msg.replace(/^!/,''))}</div>
   </div></footer>
@@ -564,8 +557,7 @@ function bind(){
   document.getElementById('root').onclick=e=>{
     const t=e.target;
     if(t.closest('[data-close]')||t.classList.contains('modal')&&t.id==='info'){S.open=null;S.rating=false;render(true);return}
-    if(t.closest('[data-sbup]')){sbAuth('up');return}
-    if(t.closest('[data-sbout]')){sbOut();return}
+        if(t.closest('[data-sbout]')){sbOut();return}
     if(t.closest('[data-gostats]')){S.open=null;if(S.tab==='stats')render(true);return}
     const fr=t.closest('[data-fr]'); if(fr){friendRate(films[+fr.dataset.i].t,+fr.dataset.fr);return}
     const wn=t.closest('[data-win]'); if(wn&&S.owner&&S.duel){const W=films[S.duel[+wn.dataset.win]],L=films[S.duel[1-+wn.dataset.win]];const ea=elo(W),eb=elo(L),ex=1/(1+Math.pow(10,(eb-ea)/400));const nw={...W,e:Math.round(ea+32*(1-ex))},nl={...L,e:Math.round(eb-32*(1-ex))};films=films.map(x=>x===W?nw:x===L?nl:x);pend++;S.duel=newDuel();render(true);return}
@@ -607,7 +599,7 @@ async function save(){
 function route(){const h=location.hash.slice(1);S.tab=TABS.some(t=>t[0]===h)?h:'home';render()}
 window.addEventListener('hashchange',route);
 route();
-if(SB){sbInit();document.addEventListener('input',e=>{if(e.target.id==='sbn')S.sbn=e.target.value;if(e.target.id==='sbp')S.sbp=e.target.value});document.addEventListener('submit',e=>{if(e.target.id==='sbf'){e.preventDefault();sbAuth('in')}})}
+if(SB){sbInit();document.addEventListener('input',e=>{if(e.target.id==='sbn')S.sbn=e.target.value;0});document.addEventListener('submit',e=>{if(e.target.id==='sbf'){e.preventDefault();sbAuth()}})}
 else if(window.claude&&claude.use){claude.use('artifact').then(a=>{artifact=a}).catch(()=>{});initPeople()}
 }
 </script>
